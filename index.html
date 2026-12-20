@@ -419,52 +419,63 @@ td.cell .ph{color:var(--label-3);font-size:13px}
 /* ── 합주일정 ─────────────────────────────────────────── */
 .sc-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
 .sc-top .grow{flex:1;min-width:10px}
-.sc-lab{font-size:13px;color:var(--label-2)}
+.sc-lab{font-size:13px;color:var(--label-2);white-space:nowrap}
 .sc-date{width:auto;flex:0 0 auto;min-width:138px;font-size:13.5px;padding:6px 10px;border-radius:10px;border:none;
   background:var(--card);color:var(--label);box-shadow:inset 0 0 0 1px var(--sep)}
 .sc-save{font-size:12.5px;color:var(--label-3)}
 .sc-save.on{color:var(--accent)}
+.sc-hint{font-size:13px;color:var(--label-2);margin:0 0 10px;line-height:1.6}
+.sc-hint b{color:var(--label);font-weight:600}
 .sc-who{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13.5px;color:var(--label-2);margin:0 0 10px}
 .sc-who select{width:auto;font-size:13.5px;padding:6px 10px;border-radius:10px;border:none;background:var(--card);
   color:var(--label);box-shadow:inset 0 0 0 1px var(--sep);max-width:180px}
 .sc-who .hint{font-size:12.5px;color:var(--label-3)}
 .sc-quick{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
-.mygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:7px;margin-bottom:4px}
-.myday{background:var(--card);border-radius:14px;padding:8px 8px 9px}
-.myday__d{font-size:12.5px;color:var(--label-2);text-align:center;margin-bottom:6px}
-.myday__d b{color:var(--label);font-weight:600}
-.myday__d.sun,.myday__d.sun b{color:var(--red)}
-.myday .two{display:flex;gap:5px}
-.myday .two button{flex:1;padding:7px 0;border-radius:9px;font-size:12.5px;font-weight:500;background:var(--fill);color:var(--label-2)}
-.myday .two button.nob[aria-pressed="true"]{background:var(--red);color:#fff;font-weight:700}
-.sctbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:16px;background:var(--card)}
-.sctbl{border-collapse:collapse;width:100%;font-size:13px}
-.sctbl th,.sctbl td{padding:7px 10px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--sep)}
-.sctbl th{font-size:12px;color:var(--label-2);font-weight:600}
-.sctbl th.d,.sctbl td.d{text-align:left;position:sticky;left:0;background:var(--card);z-index:1}
-.sctbl tr.best td.d{background:var(--accent-soft)}
-.sctbl tr:last-child td{border-bottom:none}
-.sctbl td.on{color:var(--accent);font-weight:700}
-.sctbl td.no{color:var(--label-3)}
-.sctbl td.d.sun{color:var(--red)}
-.sctbl tr.best td{background:var(--accent-soft)}
-.sctbl .cnt{font-weight:700}
-.songcard{background:var(--card);border-radius:18px;padding:12px 14px 13px;margin-bottom:9px}
-.songcard__h{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-bottom:8px}
-.songcard__h b{font-size:15.5px;font-weight:600}
-.songcard__h .sub{font-size:12.5px;color:var(--label-2)}
-.okchips{display:flex;flex-wrap:wrap;gap:6px}
-.okchip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;padding:5px 11px;border-radius:999px;
-  background:var(--accent-soft);color:var(--accent);font-weight:600}
-.okchip.part{background:var(--fill);color:var(--label-2);font-weight:500}
-.okchip .miss{font-weight:400;opacity:.8}
-.sc-none{font-size:13px;color:var(--label-2);padding:2px 0 4px;line-height:1.6}
-.sc-hint{font-size:13px;color:var(--label-2);margin:0 0 10px;line-height:1.6}
-.sc-hint b{color:var(--label);font-weight:600}
+.sc-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 2px}
+.sc-text{width:auto;flex:1;min-width:190px;font-size:13.5px;padding:8px 12px;border-radius:10px;border:none;
+  background:var(--card);color:var(--label);box-shadow:inset 0 0 0 1px var(--sep)}
+.sc-none{font-size:13px;color:var(--label-2);padding:4px 0 2px;line-height:1.6}
+.sc-none b{color:var(--label);font-weight:600}
 .warn{color:var(--red)}
-.sctbl td.x{color:var(--red);opacity:.65;font-weight:600}
+
+/* 달력으로 안 되는 날 칠하기 */
+.cals{display:flex;flex-wrap:wrap;gap:12px}
+.cal2{background:var(--card);border-radius:18px;padding:12px 14px 14px;user-select:none;-webkit-user-select:none;touch-action:none}
+.cal2__h{font-size:14px;font-weight:600;text-align:center;margin-bottom:9px}
+.cal2__g{display:grid;grid-template-columns:repeat(7,38px);gap:4px}
+.cal2__dow{font-size:11.5px;color:var(--label-2);text-align:center;line-height:18px}
+.cal2__dow.sun{color:var(--red)}
+.cal2__d{height:38px;line-height:38px;text-align:center;font-size:14px;border-radius:11px;
+  background:var(--fill-2);color:var(--label);cursor:pointer;transition:background .1s}
+.cal2__d.sun{color:var(--red)}
+.cal2__d:not(.off):hover{background:var(--fill)}
+.cal2__d.off{background:transparent;color:var(--label-3);opacity:.3;cursor:default}
+.cal2__d.today{box-shadow:inset 0 0 0 2px var(--accent)}
+.cal2__d.no{background:var(--red);color:#fff;font-weight:700}
+.cal2__d.no:hover{background:var(--red)}
+
+/* 모아 보기 표 */
+.sctbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:16px;background:var(--card)}
+.mtx{border-collapse:collapse;width:100%;font-size:13.5px}
+.mtx th,.mtx td{padding:8px 12px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--sep)}
+.mtx thead th{font-size:13px;font-weight:600;color:var(--label);background:var(--card)}
+.mtx thead tr.sub th{font-size:11.5px;color:var(--label-2);font-weight:400;padding:0 12px 8px}
+.mtx th.d,.mtx td.d{text-align:left;position:sticky;left:0;background:var(--card);z-index:1;min-width:104px}
+.mtx td.d{font-weight:600}
+.mtx td.d .dw{font-weight:400;color:var(--label-2);font-size:12.5px}
+.mtx td.d.end,.mtx td.d.end .dw{color:var(--red)}
+.mtx td.d.today{box-shadow:inset 3px 0 0 var(--accent)}
+.mtx td.d .fcnt{font-size:11.5px;font-weight:600;color:var(--accent);margin-left:4px}
+.mtx tbody tr:nth-child(even) td,.mtx tbody tr:nth-child(even) td.d{background:var(--fill-2)}
+.mtx tbody tr.hit td,.mtx tbody tr.hit td.d{background:var(--accent-soft)}
+.mtx td.full{color:var(--accent);font-weight:700;font-size:15px}
+.mtx td.part{color:var(--label-2);font-size:12.5px}
+.mtx td.none{color:var(--label-3)}
+.mtx td.x{color:var(--red);opacity:.55}
+.mtx tbody tr:last-child td{border-bottom:none}
 @media (max-width:480px){
-  .mygrid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+  .cal2__g{grid-template-columns:repeat(7,36px)}
+  .cal2__d{height:36px;line-height:36px}
   .sc-who select{max-width:140px}
 }
 </style>
@@ -741,7 +752,7 @@ const BOARDS = {
           empty:"아직 제안된 곡이 없어요.", write:"곡 제안하기", titleLab:"곡명", bodyLab:"곡 소개 / 참고 링크 (선택)"},
   stage:{t:"현황판", d:"공연에서 어떤 곡을 누가 맡는지 한눈에 볼 수 있어요. 곡과 인원 배치는 관리자가 합니다.",
           empty:"", write:"", titleLab:"", bodyLab:""},
-  sched:{t:"합주일정", d:"안 되는 날만 오전·오후로 눌러 주세요. 나머지는 되는 날로 봅니다. 현황판 배치를 기준으로 곡마다 다 모이는 날을 찾아 드려요.",
+  sched:{t:"합주일정", d:"달력에서 안 되는 날만 칠해 주세요. 나머지는 되는 날로 봅니다. 현황판 배치를 기준으로 곡마다 다 모이는 날을 찾아 드려요.",
           empty:"", write:"", titleLab:"", bodyLab:""},
   free:{t:"잡담", d:"공연 후기, 추천 곡, 합주 얘기, 소소한 일상까지 자유롭게 이야기해 주세요.",
           empty:"아직 올라온 이야기가 없어요.", write:"새 글", titleLab:"제목", bodyLab:"내용"},
@@ -1878,31 +1889,33 @@ function statHTML(st){
 }
 
 /* ==========================================================
-   합주일정 — '안 되는 날'만 적으면 나머지는 되는 날
+   합주일정 — 달력에서 '안 되는 날'을 끌어서 지정, 날짜 단위로 계산
    ========================================================== */
 let sched = null;            // boards/sched (관리자 설정)
-let avails = [];             // avail/{uid} — { name, mid, no:{날짜:"ap"}, done, at }
+let avails = [];             // avail/{uid} — { name, mid, no:{날짜:true}, done, at }
 let availLoaded = false;
 let schedMode = "song";      // song | all
 let myNo = {}, myMid = "", myDone = false, myInit = false, myDirty = false, mySavedAt = 0, saveTimer = null;
+let noDraft = null;          // 날짜 직접 입력칸에 치고 있는 글자
 
 const DOWK = ["일","월","화","수","목","금","토"];
-const SLOT2 = [["a","오전"],["p","오후"]];
+const p2 = n => String(n).padStart(2, "0");
 const dParse = s => { const a = String(s || "").split("-").map(Number); return new Date(a[0] || 2026, (a[1] || 1) - 1, a[2] || 1); };
 const dAdd = (s, n) => { const d = dParse(s); d.setDate(d.getDate() + n); return ymd(d.getTime()); };
 const dLabel = s => { const d = dParse(s); return (d.getMonth() + 1) + "/" + d.getDate(); };
 const dDow = s => DOWK[dParse(s).getDay()];
+const isEnd = s => { const w = dParse(s).getDay(); return w === 0 || w === 6; };
 
 function schedData(){
   const d = sched || {};
   const t = ymd();
-  return { from: d.from || t, to: d.to || dAdd(t, 13), note: d.note || "" };
+  return { from: d.from || t, to: d.to || dAdd(t, 20), note: d.note || "" };
 }
 function schedDays(){
   const s = schedData();
   const out = [];
   let cur = s.from;
-  while(cur <= s.to && out.length < 62){ out.push(cur); cur = dAdd(cur, 1); }
+  while(cur <= s.to && out.length < 93){ out.push(cur); cur = dAdd(cur, 1); }
   return out.length ? out : [s.from];
 }
 const canSched = () => !readOnly && !!uid && admin;
@@ -1917,12 +1930,12 @@ function guessMid(){
 function syncMine(){
   if(myInit || !uid || !availLoaded) return;
   const a = avails.find(x => x.id === uid);
-  myNo = Object.assign({}, (a && a.no) || {});
+  myNo = {};
+  Object.keys((a && a.no) || {}).forEach(k => { if((a.no)[k]) myNo[k] = true; });
   myMid = (a && a.mid) || guessMid();
   myDone = !!(a && a.done);
   myInit = true;
 }
-// 화면에 쓸 목록 — 확인을 마친 사람만 (내 것은 저장 전이어도 반영)
 function confirmedList(){
   const mine = { id: uid, name: nick() || "나", mid: myMid || "", no: myNo || {}, done: myDone };
   const out = avails.map(a => (a.id && a.id === uid ? mine : a));
@@ -1930,39 +1943,29 @@ function confirmedList(){
   return out.filter(a => a.done);
 }
 // 안 되는 날로 안 적혀 있으면 되는 날
-const blockedOn = (a, ds, ap) => String((a.no || {})[ds] || "").includes(ap);
-const freeOn = (a, ds, ap) => !blockedOn(a, ds, ap);
+const blockedOn = (a, ds) => !!(a.no || {})[ds];
+const freeOn = (a, ds) => !blockedOn(a, ds);
 
-function needNick(){
-  if(nick()) return false;
-  askNick(true); return true;
-}
-function toggleMy(ds, ap){
-  if(readOnly) return toast("지금은 읽기만 할 수 있어요.");
-  if(!uid) return toast("연결 중이에요. 잠시 후 다시 눌러 주세요.");
-  if(needNick()) return;
-  const cur = String(myNo[ds] || "");
-  const next = cur.includes(ap) ? cur.replace(ap, "") : (cur + ap).split("").sort().join("");
-  if(next) myNo[ds] = next; else delete myNo[ds];
-  myDone = true;
-  queueSave();
+function needReady(){
+  if(readOnly){ toast("지금은 읽기만 할 수 있어요."); return true; }
+  if(!uid){ toast("연결 중이에요. 잠시 후 다시 눌러 주세요."); return true; }
+  if(!nick()){ askNick(true); return true; }
+  return false;
 }
 function fillMy(mode){
-  if(readOnly || !uid) return toast("연결 중이에요. 잠시 후 다시 눌러 주세요.");
-  if(needNick()) return;
-  if(mode === "none"){ myNo = {}; myDone = true; return queueSave(); }
-  schedDays().forEach(ds => {
-    const w = dParse(ds).getDay(), end = (w === 0 || w === 6);
-    const block = mode === "all" || (mode === "week" && !end) || (mode === "end" && end);
-    if(block) myNo[ds] = "ap"; else delete myNo[ds];
+  if(needReady()) return;
+  myNo = {};
+  if(mode !== "none") schedDays().forEach(ds => {
+    const block = mode === "all" || (mode === "week" && !isEnd(ds)) || (mode === "end" && isEnd(ds));
+    if(block) myNo[ds] = true;
   });
-  myDone = true;
+  myDone = true; noDraft = null;
   queueSave();
 }
 function queueSave(){
   myDirty = true; renderSched();
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(saveMine, 650);
+  saveTimer = setTimeout(saveMine, 600);
 }
 async function saveMine(){
   if(!db || !uid) return;
@@ -1983,12 +1986,64 @@ async function clearAllAvail(){
   if(!confirm("모두의 응답을 지울까요? 되돌릴 수 없어요.")) return;
   try{
     for(const a of avails) await deleteDoc(doc(db, "avail", a.id));
-    myNo = {}; myDone = false; myDirty = false; toast("응답을 모두 지웠어요.");
+    myNo = {}; myDone = false; myDirty = false; noDraft = null; toast("응답을 모두 지웠어요.");
   }catch(err){ fail(err, "응답을 지우지 못했어요."); }
 }
 
+/* ---------- 날짜 직접 입력 ---------- */
+// 내가 고른 날을 "12/16, 12/20~12/22" 로
+function noToText(){
+  const days = schedDays(), picked = days.filter(d => myNo[d]);
+  const out = [];
+  let i = 0;
+  while(i < picked.length){
+    let j = i;
+    while(j + 1 < picked.length && days.indexOf(picked[j + 1]) === days.indexOf(picked[j]) + 1) j++;
+    out.push(i === j ? dLabel(picked[i]) : dLabel(picked[i]) + "~" + dLabel(picked[j]));
+    i = j + 1;
+  }
+  return out.join(", ");
+}
+// "12/16, 12/20~12/22, 2026-12-24, 25" 를 날짜로
+function textToNo(t){
+  const days = schedDays(), set = {};
+  let bad = 0;
+  const pick = s => {
+    s = String(s).trim();
+    let m = s.match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})$/);
+    if(m) return days.find(d => +d.slice(5, 7) === +m[2] && +d.slice(8, 10) === +m[3]) || null;
+    m = s.match(/^(\d{1,2})[-./](\d{1,2})$/);
+    if(m) return days.find(d => +d.slice(5, 7) === +m[1] && +d.slice(8, 10) === +m[2]) || null;
+    m = s.match(/^(\d{1,2})일?$/);
+    if(m) return days.find(d => +d.slice(8, 10) === +m[1]) || null;
+    return null;
+  };
+  String(t).split(/[,，\s]+/).filter(Boolean).forEach(tok => {
+    let a = null, b = null;
+    let m = tok.match(/^(.+?)\s*[~–—]\s*(.+)$/);
+    if(!m){
+      const m2 = tok.match(/^(\d{1,2}[-./]\d{1,2})-(\d{1,2}[-./]\d{1,2})$/);
+      if(m2) m = [0, m2[1], m2[2]];
+    }
+    if(m){
+      a = pick(m[1]); b = pick(m[2]);
+      if(a && b){ days.forEach(d => { if(d >= a && d <= b) set[d] = true; }); return; }
+      bad++; return;
+    }
+    const d = pick(tok);
+    if(d) set[d] = true; else bad++;
+  });
+  return { set, bad };
+}
+function applyNoText(v){
+  if(needReady()) return;
+  const r = textToNo(v || "");
+  myNo = r.set; myDone = true; noDraft = null;
+  if(r.bad) toast(r.bad + "개는 기간 밖이거나 못 알아들어서 넘겼어요.");
+  queueSave();
+}
+
 /* ---------- 곡별 계산 ---------- */
-// 그 곡에 배치된 인원 id (꺼 둔 세션은 제외)
 function songCrew(st, song){
   const ids = [];
   st.sessions.forEach(x => {
@@ -1997,24 +2052,22 @@ function songCrew(st, song){
   });
   return ids;
 }
-// 현황판 인원 ↔ 응답 연결 (고른 이름 우선, 없으면 이름으로)
 function availForMember(list, st, mid){
   return list.find(a => a.mid === mid)
       || list.find(a => !a.mid && norm(a.name) === norm(mName(st, mid)))
       || null;
 }
-function songSlots(st, song, list){
+// 곡 한 곡의 정보 { crew, said, noAnswer[], ok(ds) }
+function songInfo(st, song, list){
   const crew = songCrew(st, song);
   const linked = crew.map(mid => ({ mid, a: availForMember(list, st, mid) }));
   const said = linked.filter(x => x.a);
-  const out = [];
-  schedDays().forEach(ds => SLOT2.forEach(([ap, apL]) => {
-    out.push({ ds, ap, apL,
-      ok: said.filter(x => freeOn(x.a, ds, ap)).length,
-      said: said.length,
-      miss: said.filter(x => blockedOn(x.a, ds, ap)).map(x => mName(st, x.mid)) });
-  }));
-  return { crew, said: said.length, noAnswer: linked.filter(x => !x.a).map(x => mName(st, x.mid)), slots: out };
+  return {
+    title: song.title, crew: crew.length, said: said.length,
+    noAnswer: linked.filter(x => !x.a).map(x => mName(st, x.mid)),
+    at: ds => ({ ok: said.filter(x => freeOn(x.a, ds)).length, of: said.length,
+                 miss: said.filter(x => blockedOn(x.a, ds)).map(x => mName(st, x.mid)) })
+  };
 }
 
 /* ---------- 그리기 ---------- */
@@ -2027,7 +2080,6 @@ function renderSched(){
   h += '<div class="print-title">합주 가능 일정</div>';
   h += '<div class="print-sub">GAM · Groove &amp; Mood — ' + esc(ymd()) + ' 기준</div>';
 
-  // 도구 모음
   h += '<div class="sc-top">';
   if(can){
     h += '<span class="sc-lab">기간</span>' +
@@ -2047,7 +2099,7 @@ function renderSched(){
   // ── 내가 안 되는 날
   h += '<div class="sec-h"><b>내가 안 되는 날</b><span class="sc-save' + (myDirty ? "" : " on") + '">' +
        (myDirty ? "저장 중…" : (mySavedAt ? "저장됨" : (myDone ? "" : "아직 확인 전"))) + '</span></div>';
-  h += '<div class="sc-hint">안 되는 칸만 눌러 주세요. <b>누르지 않은 칸은 되는 날</b>로 봅니다.</div>';
+  h += '<div class="sc-hint">달력에서 <b>안 되는 날을 끌어서</b> 칠해 주세요. 누른 날부터 손을 뗀 날까지 한 번에 칠해지고, 칠하지 않은 날은 되는 날로 봅니다.</div>';
 
   const mems = st.members.slice().sort((a, b) => String(a.name).localeCompare(String(b.name), "ko"));
   h += '<div class="sc-who">나는 ' +
@@ -2061,97 +2113,106 @@ function renderSched(){
     [["week","평일 안 됨"],["end","주말 안 됨"],["all","전부 안 됨"]]
       .map(([v,l]) => '<button class="btn btn--sm" data-scact="fill" data-m="' + v + '">' + l + '</button>').join("") + '</div>';
 
-  h += '<div class="mygrid">' + days.map(ds => {
-    const w = dParse(ds).getDay();
-    return '<div class="myday"><div class="myday__d' + (w === 0 ? " sun" : "") + '"><b>' +
-      esc(dLabel(ds)) + '</b> (' + DOWK[w] + ')</div><div class="two">' +
-      SLOT2.map(([ap, apL]) => '<button type="button" class="nob" data-scact="cell" data-d="' + ds + '" data-ap="' + ap +
-        '" aria-pressed="' + String(String(myNo[ds] || "").includes(ap)) + '">' + apL + '</button>').join("") + '</div></div>';
-  }).join("") + '</div>';
+  h += '<div class="cals">' + calsHTML(days) + '</div>';
+
+  h += '<div class="sc-row"><span class="sc-lab">직접 입력</span>' +
+    '<input class="sc-text" id="noText" data-scact="notext" placeholder="예: 12/16, 12/20~12/22" value="' +
+    esc(noDraft === null ? noToText() : noDraft) + '">' +
+    '<button class="btn btn--sm" data-scact="applyText">적용</button></div>';
   if(!myDone) h += '<div class="sc-none">안 되는 날이 없으면 <b>다 돼요</b>를 눌러 주세요. 눌러야 확인한 걸로 셉니다.</div>';
 
-  // ── 보기 전환
+  // ── 모아 보기
   h += '<div class="sec-h"><b>모아 보기</b><span></span></div>';
   h += '<div class="sc-top"><div class="seg2" role="group" aria-label="보기 방식">' +
        '<button type="button" data-scact="mode" data-m="song" aria-pressed="' + (schedMode === "song") + '">곡별 되는 날</button>' +
-       '<button type="button" data-scact="mode" data-m="all" aria-pressed="' + (schedMode === "all") + '">전체 표</button>' +
+       '<button type="button" data-scact="mode" data-m="all" aria-pressed="' + (schedMode === "all") + '">사람별</button>' +
        '</div></div>';
 
-  h += schedMode === "song" ? songViewHTML(st, list) : allViewHTML(st, list, days);
+  h += schedMode === "song" ? songTableHTML(st, list, days) : peopleTableHTML(st, list, days);
   $("schedView").innerHTML = h;
 }
 
-function slotChip(x, full){
-  return '<span class="' + (full ? "okchip" : "okchip part") + '">' + esc(dLabel(x.ds)) + ' (' + dDow(x.ds) + ') ' + x.apL +
-    (full ? '' : ' <span class="miss">' + x.ok + '/' + x.said + '</span>') + '</span>';
+/* 달력 (기간이 걸친 달을 전부) */
+function calsHTML(days){
+  const t = ymd();
+  const months = [];
+  days.forEach(ds => { const m = ds.slice(0, 7); if(!months.includes(m)) months.push(m); });
+  return months.map(m => {
+    const y = +m.slice(0, 4), mo = +m.slice(5, 7);
+    const first = new Date(y, mo - 1, 1), last = new Date(y, mo, 0);
+    const start = new Date(y, mo - 1, 1 - first.getDay());
+    const weeks = Math.ceil((first.getDay() + last.getDate()) / 7);
+    let h = '<div class="cal2"><div class="cal2__h">' + y + '. ' + p2(mo) + '</div><div class="cal2__g">' +
+      DOWK.map((d, i) => '<div class="cal2__dow' + (i === 0 ? " sun" : "") + '">' + d + '</div>').join("");
+    for(let i = 0; i < weeks * 7; i++){
+      const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+      const ds = ymd(d.getTime()), w = d.getDay();
+      const inP = d.getMonth() === mo - 1 && days.includes(ds);   // 앞뒤 달 칸은 비활성
+      h += '<div class="cal2__d' + (inP ? "" : " off") + (w === 0 ? " sun" : "") +
+        (inP && ds === t ? " today" : "") + (inP && myNo[ds] ? " no" : "") + '"' +
+        (inP ? ' data-cd="' + ds + '"' : "") + '>' + d.getDate() + '</div>';
+    }
+    return h + '</div></div>';
+  }).join("");
 }
 
-function songViewHTML(st, list){
+/* 표 1 — 날짜 × 곡 */
+function songTableHTML(st, list, days){
   if(!st.songs.length) return '<div class="empty">현황판에 올린 곡이 없어요. 현황판에서 곡을 먼저 가져와 주세요.</div>';
   if(!list.length) return '<div class="empty">아직 아무도 확인하지 않았어요.</div>';
+  const infos = st.songs.map(sg => songInfo(st, sg, list));
+  const t = ymd();
 
-  let h = '';
+  let h = '<div class="sctbl-wrap"><table class="mtx"><thead><tr><th class="d">날짜</th><th class="w">전체</th>' +
+    infos.map(f => '<th title="' + esc(f.title) + '">' + esc(f.title) + '</th>').join("") + '</tr>' +
+    '<tr class="sub"><th class="d"></th><th class="w">' + list.length + '명</th>' +
+    infos.map(f => '<th>' + f.crew + '명' +
+      (f.noAnswer.length ? ' <span class="warn">·미확인 ' + f.noAnswer.length + '</span>' : "") + '</th>').join("") +
+    '</tr></thead><tbody>';
 
-  // 전체 합주
-  const allSlots = [];
-  schedDays().forEach(ds => SLOT2.forEach(([ap, apL]) => {
-    allSlots.push({ ds, ap, apL,
-      ok: list.filter(a => freeOn(a, ds, ap)).length, said: list.length,
-      miss: list.filter(a => blockedOn(a, ds, ap)).map(a => a.name) });
-  }));
-  const allFull = allSlots.filter(x => x.ok === x.said && x.said > 0);
-  const allBest = allSlots.filter(x => x.ok > 0).sort((a, b) => b.ok - a.ok).slice(0, 6);
-  h += '<div class="songcard"><div class="songcard__h"><b>전체 합주</b>' +
-    '<span class="sub">확인한 ' + list.length + '명 모두</span></div>' +
-    (allFull.length
-      ? '<div class="okchips">' + allFull.slice(0, 12).map(x => slotChip(x, true)).join("") + '</div>'
-      : (allBest.length
-        ? '<div class="sc-none">다 되는 칸이 없어요. 가장 많이 되는 쪽이에요.</div><div class="okchips">' +
-          allBest.map(x => slotChip(x, false)).join("") + '</div>'
-        : '<div class="sc-none">되는 칸이 없어요.</div>')) + '</div>';
-
-  // 곡별
-  st.songs.forEach(song => {
-    const r = songSlots(st, song, list);
-    const full = r.slots.filter(x => x.ok === x.said && x.said > 0);
-    const best = r.slots.filter(x => x.ok > 0).sort((a, b) => b.ok - a.ok).slice(0, 6);
-    h += '<div class="songcard"><div class="songcard__h"><b>' + esc(song.title) + '</b>' +
-      (song.artist ? '<span class="sub">' + esc(song.artist) + '</span>' : '') +
-      '<span class="sub">· 인원 ' + r.crew.length + '명' +
-      (r.noAnswer.length ? ' · <span class="warn">미확인 ' + r.noAnswer.length + '명 (' + esc(r.noAnswer.slice(0, 4).join(", ")) +
-        (r.noAnswer.length > 4 ? " 외" : "") + ')</span>' : '') + '</span></div>';
-    if(!r.crew.length) h += '<div class="sc-none">아직 배치된 인원이 없어요.</div>';
-    else if(!r.said) h += '<div class="sc-none">이 곡 인원 중 아직 아무도 확인하지 않았어요.</div>';
-    else if(full.length) h += '<div class="okchips">' + full.slice(0, 14).map(x => slotChip(x, true)).join("") + '</div>';
-    else h += '<div class="sc-none">다 되는 칸이 없어요. 가장 많이 되는 쪽이에요.</div>' +
-      '<div class="okchips">' + best.map(x => slotChip(x, false)).join("") + '</div>' +
-      (best.length ? '<div class="sc-none">빠지는 사람: ' + esc(best[0].miss.join(", ")) + '</div>' : '');
-    h += '</div>';
+  days.forEach(ds => {
+    const allOk = list.filter(a => freeOn(a, ds)).length;
+    const allFull = allOk === list.length && list.length > 0;
+    const cells = infos.map(f => f.at(ds));
+    const fullCnt = cells.filter(c => c.of > 0 && c.ok === c.of).length;
+    h += '<tr' + (allFull ? ' class="hit"' : '') + '><td class="d' + (isEnd(ds) ? " end" : "") + (ds === t ? " today" : "") + '">' +
+      esc(dLabel(ds)) + ' <span class="dw">(' + dDow(ds) + ')</span>' +
+      (fullCnt ? ' <span class="fcnt">' + fullCnt + '곡</span>' : "") + '</td>';
+    h += '<td class="' + (allFull ? "full" : allOk ? "part" : "none") + '">' +
+      (allFull ? "○" : (list.length ? allOk + "/" + list.length : "–")) + '</td>';
+    h += cells.map(c => {
+      if(!c.of) return '<td class="none">–</td>';
+      if(c.ok === c.of) return '<td class="full">○</td>';
+      return '<td class="part" title="' + esc(c.miss.join(", ")) + '">' + c.ok + "/" + c.of + '</td>';
+    }).join("");
+    h += '</tr>';
   });
+  h += '</tbody></table></div>';
+  h += '<div class="sc-none">○ = 그 곡 인원이 다 되는 날. 숫자는 되는 인원 / 확인한 인원이에요. 숫자에 마우스를 올리면 빠지는 사람이 나와요.</div>';
+
+  const none = st.members.filter(m => !availForMember(list, st, m.id)).map(m => m.name);
+  if(none.length) h += '<div class="sc-none"><span class="warn">아직 확인 안 한 사람:</span> ' + esc(none.join(", ")) + '</div>';
   return h;
 }
 
-function allViewHTML(st, list, days){
+/* 표 2 — 날짜 × 사람 */
+function peopleTableHTML(st, list, days){
   if(!list.length) return '<div class="empty">아직 아무도 확인하지 않았어요.</div>';
   const people = list.slice().sort((a, b) => String(a.name).localeCompare(String(b.name), "ko"));
-  const rows = [];
-  days.forEach(ds => SLOT2.forEach(([ap, apL]) => {
-    rows.push({ ds, ap, apL, ok: people.map(p => freeOn(p, ds, ap)) });
-  }));
-  const top = Math.max(...rows.map(r => r.ok.filter(Boolean).length));
+  const t = ymd();
+  const counts = days.map(ds => people.filter(p => freeOn(p, ds)).length);
+  const top = Math.max.apply(null, counts.concat([0]));
 
-  let h = '<div class="sctbl-wrap"><table class="sctbl"><thead><tr><th class="d">날짜</th><th>되는 인원</th>' +
+  let h = '<div class="sctbl-wrap"><table class="mtx"><thead><tr><th class="d">날짜</th><th class="w">되는 인원</th>' +
     people.map(p => '<th>' + esc(p.name) + '</th>').join("") + '</tr></thead><tbody>';
-  rows.forEach(r => {
-    const n = r.ok.filter(Boolean).length;
-    const w = dParse(r.ds).getDay();
-    h += '<tr' + (n === top && n > 0 ? ' class="best"' : '') + '><td class="d' + (w === 0 ? " sun" : "") + '">' +
-      esc(dLabel(r.ds)) + ' (' + DOWK[w] + ') ' + r.apL + '</td>' +
-      '<td class="cnt">' + n + '</td>' +
-      r.ok.map(v => v ? '<td class="on">O</td>' : '<td class="x">X</td>').join("") + '</tr>';
+  days.forEach((ds, i) => {
+    const n = counts[i];
+    h += '<tr' + (n === top && n > 0 ? ' class="hit"' : '') + '><td class="d' + (isEnd(ds) ? " end" : "") + (ds === t ? " today" : "") + '">' +
+      esc(dLabel(ds)) + ' <span class="dw">(' + dDow(ds) + ')</span></td>' +
+      '<td class="' + (n === people.length ? "full" : n ? "part" : "none") + '">' + n + '</td>' +
+      people.map(p => freeOn(p, ds) ? '<td class="full">○</td>' : '<td class="x">✕</td>').join("") + '</tr>';
   });
   h += '</tbody></table></div>';
-
   const none = st.members.filter(m => !availForMember(list, st, m.id)).map(m => m.name);
   if(none.length) h += '<div class="sc-none" style="margin-top:10px"><span class="warn">아직 확인 안 한 사람:</span> ' + esc(none.join(", ")) + '</div>';
   return h;
@@ -2163,29 +2224,26 @@ async function schedXlsx(){
   if(!list.length) return toast("아직 확인한 사람이 없어요.");
   try{
     const XLSX = await loadXlsx();
-    const people = list.slice().sort((a, b) => String(a.name).localeCompare(String(b.name), "ko"));
-    const head = ["날짜", "요일", "시간", "되는 인원", ...people.map(p => p.name)];
-    const rows = [];
-    days.forEach(ds => SLOT2.forEach(([ap, apL]) => {
-      const ok = people.map(p => freeOn(p, ds, ap));
-      rows.push([ds, dDow(ds), apL, ok.filter(Boolean).length, ...ok.map(v => v ? "O" : "X")]);
-    }));
-    const ws1 = XLSX.utils.aoa_to_sheet([head, ...rows]);
-    ws1["!cols"] = [{wch:12},{wch:5},{wch:6},{wch:10}, ...people.map(() => ({wch:9}))];
-
-    const rows2 = [];
-    st.songs.forEach(song => {
-      const r = songSlots(st, song, list);
-      const full = r.slots.filter(x => x.ok === x.said && x.said > 0);
-      rows2.push([song.title, song.artist || "", r.crew.length, r.said, r.noAnswer.join(", "),
-        full.map(x => dLabel(x.ds) + "(" + dDow(x.ds) + ") " + x.apL).join(", ") || "없음"]);
+    const infos = st.songs.map(sg => songInfo(st, sg, list));
+    const head1 = ["날짜", "요일", "전체", ...infos.map(f => f.title)];
+    const rows1 = days.map(ds => {
+      const allOk = list.filter(a => freeOn(a, ds)).length;
+      return [ds, dDow(ds), allOk === list.length ? "○" : allOk + "/" + list.length,
+        ...infos.map(f => { const c = f.at(ds); return !c.of ? "-" : (c.ok === c.of ? "○" : c.ok + "/" + c.of); })];
     });
-    const ws2 = XLSX.utils.aoa_to_sheet([["곡명","아티스트","인원","확인","미확인","다 되는 칸"], ...rows2]);
-    ws2["!cols"] = [{wch:24},{wch:16},{wch:6},{wch:6},{wch:22},{wch:46}];
+    const ws1 = XLSX.utils.aoa_to_sheet([head1, ...rows1]);
+    ws1["!cols"] = [{wch:12},{wch:5},{wch:8}, ...infos.map(() => ({wch:14}))];
+
+    const people = list.slice().sort((a, b) => String(a.name).localeCompare(String(b.name), "ko"));
+    const head2 = ["날짜", "요일", "되는 인원", ...people.map(p => p.name)];
+    const rows2 = days.map(ds => [ds, dDow(ds), people.filter(p => freeOn(p, ds)).length,
+      ...people.map(p => freeOn(p, ds) ? "O" : "X")]);
+    const ws2 = XLSX.utils.aoa_to_sheet([head2, ...rows2]);
+    ws2["!cols"] = [{wch:12},{wch:5},{wch:10}, ...people.map(() => ({wch:9}))];
 
     const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws1, "가능표");
-    XLSX.utils.book_append_sheet(wb, ws2, "곡별");
+    XLSX.utils.book_append_sheet(wb, ws1, "곡별");
+    XLSX.utils.book_append_sheet(wb, ws2, "사람별");
     const out = XLSX.write(wb, { bookType: "xlsx", type: "array" });
     const url = URL.createObjectURL(new Blob([out], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
     const link = document.createElement("a");
@@ -2205,13 +2263,21 @@ $("schedView").addEventListener("click", e => {
   if(!b || b.tagName === "INPUT" || b.tagName === "SELECT") return;
   const act = b.dataset.scact;
   if(act === "mode"){ schedMode = b.dataset.m; renderSched(); return; }
-  if(act === "cell") return toggleMy(b.dataset.d, b.dataset.ap);
   if(act === "fill") return fillMy(b.dataset.m);
+  if(act === "applyText") return applyNoText($("noText") ? $("noText").value : "");
   if(act === "wipe") return clearAllAvail();
   if(act === "xlsx") return schedXlsx();
   if(act === "pdf"){
     toast("인쇄 창에서 ‘PDF로 저장’을 고르세요.");
     setTimeout(() => window.print(), 400);
+  }
+});
+$("schedView").addEventListener("input", e => {
+  if(e.target && e.target.id === "noText") noDraft = e.target.value;
+});
+$("schedView").addEventListener("keydown", e => {
+  if(e.target && e.target.id === "noText" && e.key === "Enter" && !e.isComposing){
+    e.preventDefault(); applyNoText(e.target.value);
   }
 });
 $("schedView").addEventListener("change", e => {
@@ -2221,7 +2287,45 @@ $("schedView").addEventListener("change", e => {
   if(act === "from") return saveSched({ from: el.value });
   if(act === "to") return saveSched({ to: el.value });
   if(act === "mid") return setMyMid(el.value);
+  if(act === "notext") return applyNoText(el.value);
 });
+
+/* ---------- 달력 끌어서 칠하기 (마우스·터치) ---------- */
+// 누른 날 ~ 지금 손가락이 있는 날 사이를 한 번에 칠한다 (주가 바뀌어도 그 구간만)
+let noDrag = null;   // { mode:"on"|"off", from:날짜, base:{누르기 전 상태} }
+function paintRange(to){
+  if(!noDrag) return;
+  const days = schedDays();
+  const i = days.indexOf(noDrag.from), j = days.indexOf(to);
+  if(i < 0 || j < 0) return;
+  const a = Math.min(i, j), b = Math.max(i, j);
+  const next = Object.assign({}, noDrag.base);
+  for(let k = a; k <= b; k++){
+    if(noDrag.mode === "on") next[days[k]] = true; else delete next[days[k]];
+  }
+  myNo = next; myDone = true; noDraft = null;
+  days.forEach(ds => document.querySelectorAll('[data-cd="' + ds + '"]')
+    .forEach(el => el.classList.toggle("no", !!myNo[ds])));
+}
+$("schedView").addEventListener("pointerdown", e => {
+  const c = e.target.closest("[data-cd]");
+  if(!c) return;
+  if(needReady()) return;
+  e.preventDefault();
+  const ds = c.dataset.cd;
+  noDrag = { mode: myNo[ds] ? "off" : "on", from: ds, base: Object.assign({}, myNo) };
+  paintRange(ds);
+  try{ c.setPointerCapture(e.pointerId); }catch(err){}
+});
+$("schedView").addEventListener("pointermove", e => {
+  if(!noDrag) return;
+  const el = document.elementFromPoint(e.clientX, e.clientY);
+  const c = el && el.closest && el.closest("[data-cd]");
+  if(c) paintRange(c.dataset.cd);
+});
+const endDrag = () => { if(noDrag){ noDrag = null; queueSave(); } };
+window.addEventListener("pointerup", endDrag);
+window.addEventListener("pointercancel", endDrag);
 
 /* ---------- 버튼·탭 ---------- */
 $("stageView").addEventListener("click", async e => {
