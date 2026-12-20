@@ -1,0 +1,2418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GAM · Groove &amp; Mood</title>
+<meta name="description" content="경북대 밴드동아리 GAM 부원 게시판">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F5F2EC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -22 40 40'%3E%3Cellipse cx='0' cy='2' rx='17' ry='15' fill='%23E2682B'/%3E%3Cpath d='M0-13 7-16 4-10 10-8 3-7 0-3-3-7-10-8-4-10-7-16Z' fill='%232A241E'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("gam.theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* ==========================================================
+   밝게 (기본) — iOS 스타일 + 감색 포인트
+   ========================================================== */
+:root{
+  color-scheme: light;
+  --bg:#F5F2EC;
+  --card:#FFFFFF;
+  --fill:rgba(118,118,128,.12);
+  --fill-2:rgba(118,118,128,.07);
+  --sep:rgba(60,60,67,.13);
+  --label:#1C1B19;
+  --label-2:rgba(60,60,67,.64);
+  --label-3:rgba(60,60,67,.38);
+  --accent:#E0622A;          /* 감 */
+  --accent-press:#C9541F;
+  --accent-soft:rgba(224,98,42,.12);
+  --on-accent:#FFFFFF;
+  --red:#E5483B;
+  --glass:rgba(255,255,255,.64);
+  --glass-strong:rgba(255,255,255,.82);
+  --glass-edge:rgba(0,0,0,.09);
+  --glass-hi:rgba(255,255,255,.95);
+  --glass-shadow:0 10px 30px rgba(40,30,20,.12), 0 1px 3px rgba(40,30,20,.06);
+  --scrim:rgba(20,15,10,.28);
+  /* 첫 화면 그림 */
+  --ink:#231F1B; --ink-soft:#4C443C; --fruit:#E2682B; --fruit-hi:#F6A56A; --calyx:#2A241E;
+  --moon:#F4C94E; --moon-hi:#FBE08E; --cloud:#E3D6BF; --seal:#C0392B;
+}
+/* ==========================================================
+   어둡게
+   ========================================================== */
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#000000;
+  --card:#1C1C1E;
+  --fill:rgba(118,118,128,.24);
+  --fill-2:rgba(118,118,128,.14);
+  --sep:rgba(84,84,88,.55);
+  --label:#F5F5F7;
+  --label-2:rgba(235,235,245,.62);
+  --label-3:rgba(235,235,245,.32);
+  --accent:#FF7A3D;
+  --accent-press:#FF915E;
+  --accent-soft:rgba(255,122,61,.18);
+  --on-accent:#1A0D05;
+  --red:#FF6B5E;
+  --glass:rgba(38,38,40,.58);
+  --glass-strong:rgba(44,44,46,.82);
+  --glass-edge:rgba(255,255,255,.10);
+  --glass-hi:rgba(255,255,255,.16);
+  --glass-shadow:0 10px 30px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.4);
+  --scrim:rgba(0,0,0,.5);
+  --ink:#B9AF9D; --ink-soft:#877D6E; --fruit:#EE7436; --fruit-hi:#FFB27A; --calyx:#3A332B;
+  --moon:#E9BE45; --moon-hi:#F7DA82; --cloud:#2A2620; --seal:#C8443A;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--label);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;
+  font-size:17px;line-height:1.47;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;
+}
+html.lock{overflow:hidden}
+a{color:var(--accent);text-decoration:none}
+button,input,textarea{font:inherit;letter-spacing:inherit}
+button{cursor:pointer;color:inherit;background:none;border:none;padding:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hide{display:none !important}
+.wrap{max-width:720px;margin:0 auto;padding-left:20px;padding-right:20px}
+svg.i{width:1em;height:1em;display:block;flex:none}
+
+/* 리퀴드 글래스 */
+.glass{
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
+  box-shadow:inset 0 1px 0 var(--glass-hi), inset 0 0 0 .5px var(--glass-edge), var(--glass-shadow);
+}
+
+/* 입력칸 */
+input,textarea{width:100%;background:var(--fill);border:none;border-radius:12px;padding:11px 14px;color:var(--label);font-size:17px}
+input::placeholder,textarea::placeholder{color:var(--label-3)}
+input:focus,textarea:focus{outline:none;box-shadow:0 0 0 2px var(--accent)}
+textarea{resize:vertical;min-height:120px;line-height:1.5}
+
+/* 버튼 (캡슐) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;padding:10px 18px;
+  font-size:16px;font-weight:600;white-space:nowrap;background:var(--fill);color:var(--accent);transition:transform .12s, background .15s, opacity .15s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn--fill{background:var(--accent);color:var(--on-accent)}
+.btn--fill:active{background:var(--accent-press)}
+.btn--sm{padding:6px 14px;font-size:14px}
+.btn--wide{width:100%;padding:14px 18px;font-size:17px}
+.btn--mine{background:var(--fill);color:var(--label-2)}
+.textbtn{font-size:17px;color:var(--accent);padding:6px 4px}
+.textbtn--bold{font-weight:600}
+.textbtn:disabled{opacity:.4}
+.textbtn--red{color:var(--red)}
+.gbtn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;color:var(--label);font-size:19px;
+  transition:transform .12s}
+.gbtn:active{transform:scale(.93)}
+.gbtn--accent{background:var(--accent);color:var(--on-accent);box-shadow:0 4px 14px rgba(224,98,42,.35)}
+
+/* 로고 */
+.seal{display:inline-flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;background:var(--seal);color:#FFF6EC;
+  border-radius:7px;font-weight:700;font-size:15px;line-height:1}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;letter-spacing:.12em}
+
+/* ---------- 첫 화면 ---------- */
+#gate{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:28px 20px 60px;overflow:hidden}
+.hero{width:100%;max-width:420px;height:auto;display:block;margin-bottom:-30px;position:relative;z-index:1}
+.cloud{position:absolute;pointer-events:none;color:var(--cloud)}
+.cloud svg{display:block;width:100%;height:auto}
+.plate{position:relative;z-index:2;width:100%;max-width:380px;border-radius:30px;padding:28px 24px 22px}
+.plate h1{margin:0;display:flex;align-items:center;gap:10px;font-size:30px;font-weight:700;letter-spacing:.12em}
+.plate h1 .seal{width:34px;height:34px;font-size:19px;border-radius:9px;letter-spacing:0}
+.plate__sub{margin:6px 0 18px;color:var(--label-2);font-size:14px;letter-spacing:0}
+.plate__lead{margin:0 0 14px;font-size:15px;color:var(--label)}
+.gate__err{font-size:14px;color:var(--red);min-height:22px;margin:6px 2px}
+.gate__foot{margin:14px 0 0;font-size:13px;color:var(--label-2);text-align:center}
+.gate__theme{position:absolute;top:max(16px, env(safe-area-inset-top));right:16px;z-index:3}
+.saekdong{height:8px;background:linear-gradient(90deg,
+  #2B2A28 0 12.5%, #3E9C9A 12.5% 25%, #F3EEE3 25% 37.5%, #D5423A 37.5% 50%,
+  #EDBB2F 50% 62.5%, #2F5AA3 62.5% 75%, #3F8A5C 75% 87.5%, #E3702E 87.5% 100%)}
+.saekdong--gate{position:absolute;left:0;right:0;bottom:0}
+:root[data-theme="dark"] .saekdong{opacity:.75}
+
+/* ---------- 상단 바 ---------- */
+.nav{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top);transition:background .2s, box-shadow .2s}
+.nav:not(.scrolled){background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.nav__in{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 20px}
+.nav__right{display:flex;align-items:center;gap:8px}
+.adminPill{font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:999px;letter-spacing:0}
+.avatar{display:inline-flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;
+  font-size:15px;font-weight:600;color:#fff;background:var(--av, #8E8E93)}
+#meBtn{padding:3px}
+
+/* ---------- 본문 ---------- */
+main.wrap.wide{max-width:1400px}
+main.wrap{padding-top:6px;padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.lt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 2px}
+.lt h1{margin:0;font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.lt__act{display:flex;gap:10px}
+.lt__desc{margin:4px 0 22px;color:var(--label-2);font-size:15px;line-height:1.45}
+.notice-bar{background:var(--accent-soft);color:var(--label);border-radius:14px;padding:12px 16px;margin:0 0 18px;font-size:14px}
+.notice-bar code{background:var(--fill);padding:1px 6px;border-radius:6px;font-size:13px}
+
+/* 인셋 그룹 리스트 */
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;margin:26px 16px 7px;font-size:13px;color:var(--label-2);letter-spacing:0}
+.sec-h b{font-weight:600;text-transform:none}
+.group{background:var(--card);border-radius:22px;overflow:hidden}
+.row{position:relative;display:flex;align-items:center;gap:12px;padding:13px 16px;color:inherit;min-height:48px}
+.row + .row::before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--sep)}
+a.row, button.row{width:100%;text-align:left;transition:background .12s}
+a.row:active, button.row:active{background:var(--fill-2)}
+.row__main{flex:1;min-width:0}
+.row__t{font-size:17px;font-weight:600;line-height:1.35;word-break:break-word}
+.row__t .artist{font-weight:400;color:var(--label-2);font-size:15px}
+.row__pre{margin-top:2px;color:var(--label-2);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.row__meta{margin-top:4px;font-size:13px;color:var(--label-3);letter-spacing:0}
+.row__meta b{font-weight:500;color:var(--label-2)}
+.chev{color:var(--label-3);font-size:14px}
+.pin{display:inline-flex;vertical-align:-2px;color:var(--accent);margin-right:5px;font-size:15px}
+.tag{font-size:12px;color:var(--label-3);margin-left:3px;font-weight:400;letter-spacing:0}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.chip{font-size:12.5px;padding:3px 9px;border-radius:999px;background:var(--fill-2);color:var(--label-3);letter-spacing:0}
+.chip.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.chip b{margin-left:3px}
+.empty{background:var(--card);border-radius:22px;padding:40px 22px;text-align:center;color:var(--label-2);font-size:15px}
+.empty b{display:block;color:var(--label);font-size:17px;margin:6px 0 4px}
+
+/* 상세 */
+.back{display:inline-flex;align-items:center;gap:2px;font-size:17px;color:var(--accent);margin:2px 0 10px -4px;padding:4px}
+.back svg{font-size:22px}
+.post{padding:20px 18px}
+.post h2{margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.3;word-break:break-word}
+.post__artist{margin:3px 0 0;color:var(--label-2);font-size:17px}
+.post__meta{margin-top:10px;font-size:13px;color:var(--label-3);letter-spacing:0}
+.post__meta b{font-weight:500;color:var(--label-2)}
+.post__body{margin-top:16px;white-space:pre-wrap;word-break:break-word;font-size:17px;line-height:1.55}
+.actrow{color:var(--accent);font-size:17px;justify-content:space-between}
+.actrow.red{color:var(--red)}
+
+/* 세션 */
+.slot{align-items:flex-start}
+.slot__name{font-size:17px;font-weight:600}
+.slot__cnt{font-size:13px;color:var(--label-3);margin-left:6px;font-weight:400}
+.slot__who{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.who{display:inline-flex;align-items:center;gap:2px;font-size:14px;background:var(--fill-2);padding:3px 10px;border-radius:999px;letter-spacing:0}
+.who.me{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.who .x{margin-left:4px;color:var(--label-3);font-size:14px;line-height:1}
+.slot__none{margin-top:4px;font-size:14px;color:var(--label-3)}
+.slot .btn{align-self:center;flex:none}
+
+/* 댓글 */
+.cmt{align-items:flex-start}
+.cav{width:32px;height:32px;flex:none;margin-top:2px}
+.cmt__h{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:14px}
+.cmt__h em{font-style:normal;font-weight:600}
+.cmt__h time{font-size:12.5px;color:var(--label-3)}
+.cmt__adm{margin-left:auto;display:flex;gap:12px;font-size:13px}
+.cmt__adm button{color:var(--accent)}
+.cmt__adm button.red{color:var(--red)}
+.cmt p{margin:2px 0 0;white-space:pre-wrap;word-break:break-word;font-size:16px}
+.composer{display:flex;gap:8px;align-items:center;padding:10px 12px 10px 16px}
+.composer input{border-radius:999px;padding:9px 16px;font-size:16px}
+.send{width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:inline-flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+.send:disabled{background:var(--fill);color:var(--label-3)}
+
+/* ---------- 하단 탭 바 ---------- */
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;
+  display:flex;gap:2px;padding:5px;border-radius:999px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:76px;padding:7px 10px 6px;border-radius:999px;
+  color:var(--label);font-size:11px;font-weight:600;letter-spacing:0;transition:background .2s,color .2s}
+.tab svg{font-size:23px}
+.tab .ts{display:none}
+@media (max-width:460px){ .tab .tl{display:none} .tab .ts{display:inline} }
+.tab[aria-selected="true"]{color:var(--accent);background:var(--accent-soft)}
+
+/* ---------- 바텀 시트 ---------- */
+.sheet-wrap{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.scrim{position:absolute;inset:0;background:var(--scrim);animation:fade .2s ease}
+.sheet{position:relative;width:100%;max-width:640px;max-height:92vh;max-height:92dvh;overflow:auto;background:var(--bg);
+  border-radius:28px 28px 0 0;padding:8px 16px calc(24px + env(safe-area-inset-bottom));animation:up .28s cubic-bezier(.2,.9,.3,1);
+  box-shadow:0 -10px 40px rgba(0,0,0,.18)}
+@media (min-width:700px){ .sheet-wrap{align-items:center} .sheet{border-radius:28px;padding-bottom:24px} }
+.grabber{width:36px;height:5px;border-radius:3px;background:var(--label-3);margin:0 auto 6px}
+.sheet__head{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 12px}
+.sheet__head b{font-size:17px}
+.sheet .group{margin-bottom:12px}
+.frow{display:block;padding:10px 16px}
+.frow + .frow{border-top:.5px solid var(--sep)}
+.frow span{display:block;font-size:13px;color:var(--label-2);margin-bottom:5px;letter-spacing:0}
+.frow input,.frow textarea{background:transparent;padding:0;border-radius:0;box-shadow:none !important}
+.sheet .note{font-size:13px;color:var(--label-2);margin:-4px 16px 14px}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* 세그먼트 컨트롤 */
+.seg{display:inline-flex;background:var(--fill);border-radius:10px;padding:2px}
+.seg button{padding:6px 16px;border-radius:8px;font-size:14px;font-weight:500;color:var(--label)}
+.seg button[aria-pressed="true"]{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.12);font-weight:600}
+:root[data-theme="dark"] .seg button[aria-pressed="true"]{background:#636366}
+.srow{justify-content:space-between}
+.srow .val{color:var(--label-2);display:flex;align-items:center;gap:6px}
+.srow input{background:transparent;padding:0;text-align:right;max-width:60%;box-shadow:none !important;color:var(--label-2)}
+
+/* 세션 구성 고르기 */
+.pickbox{background:var(--card);border-radius:22px;padding:14px 16px;margin-bottom:12px}
+.pickbox .lab{display:block;font-size:13px;color:var(--label-2);margin-bottom:10px;letter-spacing:0}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+.pk{display:inline-flex;align-items:center;gap:4px;font-size:14px;padding:6px 12px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent);font-weight:600;letter-spacing:0}
+.pk.off{background:var(--fill-2);color:var(--label-3);font-weight:400;text-decoration:line-through}
+.pk .rm{font-weight:400;opacity:.7}
+.pick-add{display:flex;gap:8px;margin-top:10px}
+.pick-add input{padding:8px 14px;font-size:15px;border-radius:999px}
+
+/* 토스트 */
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:50;
+  padding:11px 18px;border-radius:999px;font-size:15px;font-weight:500;white-space:nowrap;animation:fade .2s ease}
+.toast.top{bottom:auto;top:20px}
+
+
+/* ---------- 밴드 세션 현황판 ---------- */
+.stage-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.stage-top .grow{flex:1;min-width:10px}
+.seg2{display:inline-flex;background:var(--fill);border-radius:10px;padding:2px}
+.seg2 button{padding:6px 13px;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--label);white-space:nowrap}
+.seg2 button[aria-pressed="true"]{background:var(--card);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+:root[data-theme="dark"] .seg2 button[aria-pressed="true"]{background:#636366}
+.sumbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.sum{display:inline-flex;align-items:baseline;gap:5px;font-size:13px;padding:5px 11px;border-radius:999px;background:var(--card);letter-spacing:0}
+.sum b{color:var(--accent);font-weight:700}
+.sum.total{background:var(--accent-soft);color:var(--accent);font-weight:600}
+
+/* 좌: 세션 자원함 / 우: 전광판 */
+.stage-grid{display:grid;grid-template-columns:286px minmax(0,1fr);gap:14px;align-items:start}
+.pool{display:flex;flex-direction:column;gap:10px}
+.pool__h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13px;color:var(--label-2);padding:0 4px;letter-spacing:0}
+.pool__h .linkbtn{white-space:nowrap;flex:none}
+.pbox{background:var(--card);border-radius:18px;padding:11px 13px 12px;transition:box-shadow .15s,background .15s}
+.pbox.over{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent-line)}
+.pbox__h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.pbox__h b{font-size:15.5px;font-weight:700}
+.pbox__h .cnt{font-size:12px;color:var(--accent);font-weight:700;white-space:nowrap}
+.pbox__h .x{color:var(--label-3);font-size:13px;margin-left:6px}
+.pbox .none{font-size:12.5px;color:var(--label-3)}
+.mchips{display:flex;flex-wrap:wrap;gap:6px}
+.mchip{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:14px;font-weight:500;padding:6px 11px;border-radius:999px;
+  background:var(--fill);color:var(--label);touch-action:none;user-select:none;-webkit-user-select:none;line-height:1.3;cursor:grab}
+.mchip .n{font-size:11px;color:var(--label-3);font-weight:700}
+.mchip.sel{background:var(--accent);color:var(--on-accent)}
+.mchip.sel .n{color:var(--on-accent);opacity:.85}
+.mchip.full{box-shadow:inset 0 0 0 1.5px var(--accent-line)}
+.mchip.drag{position:fixed;z-index:999;pointer-events:none;opacity:.95;box-shadow:var(--glass-shadow);background:var(--accent);color:var(--on-accent)}
+.mchip .x{color:var(--label-3);font-size:14px;line-height:1;margin-left:1px}
+.mchip.sel .x{color:var(--on-accent)}
+
+/* 전광판 */
+.bd-wrap{overflow:auto;background:var(--card);border-radius:20px;-webkit-overflow-scrolling:touch}
+table.bd{border-collapse:separate;border-spacing:0;width:100%;font-size:15px}
+table.bd th,table.bd td{border-bottom:.5px solid var(--sep);padding:12px 13px;vertical-align:top;text-align:left}
+table.bd tr:last-child th,table.bd tr:last-child td{border-bottom:none}
+table.bd thead th{position:sticky;top:0;background:var(--card);z-index:2;font-size:14.5px;font-weight:700;white-space:nowrap;letter-spacing:0}
+table.bd thead th .cnt{display:block;font-size:12px;color:var(--accent);font-weight:700;margin-top:1px}
+table.bd thead th .x{color:var(--label-3);font-size:13px;margin-left:4px}
+.bd-song{position:sticky;left:0;background:var(--card);z-index:1;min-width:186px;max-width:250px}
+thead .bd-song{z-index:3}
+.bd-song b{font-size:16px;font-weight:700;display:block;line-height:1.35;word-break:break-word}
+.bd-song small{display:block;color:var(--label-3);font-size:13px;letter-spacing:0;margin-top:1px}
+.bd-song .x{color:var(--label-3);font-size:12.5px;margin-top:4px;display:inline-block}
+td.cell{min-width:148px}
+td.cell.over{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent-line)}
+td.cell.off{background:repeating-linear-gradient(135deg, var(--fill-2) 0 7px, transparent 7px 14px)}
+td.cell.off .offmark{color:var(--label-3);font-size:13px;font-weight:600}
+.cellbtn{color:var(--label-3);font-size:12px;margin-top:6px;display:inline-block}
+td.cell .cellbtn{opacity:0;transition:opacity .12s}
+td.cell:hover .cellbtn,td.cell.off .cellbtn{opacity:1}
+@media (hover:none){ td.cell .cellbtn{opacity:.55} }
+.cellbtn:hover{color:var(--accent)}
+.bd-song .cellbtn{margin-top:2px;margin-left:8px}
+td.cell .mchips{min-height:26px;gap:5px}
+td.cell .ph{color:var(--label-3);font-size:13px}
+
+/* 세션 기준 보기 */
+.sesscard{background:var(--card);border-radius:20px;padding:14px 16px;margin-bottom:10px}
+.sesscard h3{margin:0;font-size:17px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sesscard h3 .cnt{font-size:13px;color:var(--accent);font-weight:600}
+.sess-song{display:flex;gap:10px;align-items:baseline;padding:8px 0 0;margin-top:8px;border-top:.5px solid var(--sep);font-size:14px}
+.sess-song b{font-weight:600;flex:0 0 40%;word-break:break-word}
+.sess-song .who{flex:1;display:flex;flex-wrap:wrap;gap:5px}
+.sess-none{margin:8px 0 0;font-size:13.5px;color:var(--label-3)}
+
+/* 통계 */
+.stat{background:var(--card);border-radius:20px;padding:6px 0;margin-bottom:12px}
+.stat .row{align-items:center}
+.strow__t{font-size:16px;font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sbadge{font-size:11.5px;font-weight:600;color:var(--label-2);background:var(--fill);border-radius:999px;padding:2px 8px;letter-spacing:0}
+.bar{height:7px;border-radius:4px;background:var(--fill);margin-top:7px;overflow:hidden;max-width:420px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.strow__songs{margin-top:5px;font-size:13px;color:var(--label-2);letter-spacing:0}
+.statn{font-size:19px;font-weight:700;color:var(--accent);flex:none}
+.statn small{font-size:12px;font-weight:600;color:var(--label-3);margin-left:2px}
+
+.stage-empty{background:var(--card);border-radius:20px;padding:36px 20px;text-align:center;color:var(--label-2);font-size:15px}
+.stage-empty b{display:block;color:var(--label);font-size:17px;margin-bottom:5px}
+.hint{font-size:13px;color:var(--label-3);margin:10px 2px 0;letter-spacing:0}
+.tick{color:var(--accent);font-size:17px}
+.print-title,.print-sub{display:none}
+
+@media (max-width:900px){
+  .stage-grid{grid-template-columns:minmax(0,1fr)}
+  .pool{flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px;scrollbar-width:none}
+  .pool::-webkit-scrollbar{display:none}
+  .pool__h{display:none}
+  .pbox{flex:0 0 auto;min-width:168px;max-width:240px;border-radius:16px}
+  .pbox .mchips{flex-direction:column;align-items:flex-start}
+}
+
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  html,body{background:#fff !important;color:#000 !important}
+  .nav,.tabbar,.lt,.lt__desc,#stateBar,#list,#detailView,.sheet-wrap,.toast,.stage-top,.pool,.hint{display:none !important}
+  td.cell .ph{display:none}
+  .sum.total{display:none}
+  main.wrap{padding:0 !important;max-width:none}
+  .stage-grid{display:block}
+  .print-title{display:block;font-size:19px;font-weight:700;margin:0 0 4px}
+  .print-sub{display:block;font-size:11px;color:#555;margin-bottom:10px}
+  .sumbar{margin-bottom:8px}
+  .sum{background:#fff !important;border:.5px solid #bbb;color:#000 !important;font-size:10.5px}
+  .sum b{color:#000 !important}
+  .bd-wrap,.sesscard,.stat{overflow:visible !important;background:#fff !important;border-radius:0;padding:0}
+  table.bd{font-size:10.5px;width:100%}
+  table.bd th,table.bd td{border:.5px solid #999 !important;padding:5px 6px}
+  table.bd thead th{background:#f0f0f0 !important;position:static}
+  table.bd thead th .cnt{color:#000 !important}
+  .bd-song{position:static;background:#fff !important}
+  .bd-song b{font-size:11px}
+  td.cell.off{background:#f6f6f6 !important}
+  .cellbtn{display:none !important}
+  td.cell .mchip,.mchip{background:#eee !important;color:#000 !important;border:.5px solid #bbb;font-size:10px;padding:2px 6px}
+  .mchip .n{color:#444 !important}
+  .mchip .x,.bd-song .x,thead th .x{display:none !important}
+  .bar{border:.5px solid #999}
+  .bar i{background:#555 !important}
+  .statn{color:#000 !important;font-size:13px}
+  tr,.sesscard,.stat .row{break-inside:avoid}
+  .sesscard{margin-bottom:8px;border-bottom:.5px solid #999}
+}
+
+
+@media (max-width:420px){
+  .wrap{padding-left:16px;padding-right:16px}
+  .nav__in{padding:10px 16px}
+  .lt h1{font-size:30px}
+  .tab{min-width:0;flex:1;padding:7px 6px 6px}
+  .tabbar{left:12px;right:12px;transform:none;justify-content:space-between}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+@media (prefers-reduced-transparency:reduce){ .glass{background:var(--glass-strong)} }
+
+/* ── 합주일정 ─────────────────────────────────────────── */
+.sc-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.sc-top .grow{flex:1;min-width:10px}
+.sc-lab{font-size:13px;color:var(--label-2)}
+.sc-date{width:auto;flex:0 0 auto;min-width:138px;font-size:13.5px;padding:6px 10px;border-radius:10px;border:none;
+  background:var(--card);color:var(--label);box-shadow:inset 0 0 0 1px var(--sep)}
+.sc-save{font-size:12.5px;color:var(--label-3)}
+.sc-save.on{color:var(--accent)}
+.sc-who{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13.5px;color:var(--label-2);margin:0 0 10px}
+.sc-who select{width:auto;font-size:13.5px;padding:6px 10px;border-radius:10px;border:none;background:var(--card);
+  color:var(--label);box-shadow:inset 0 0 0 1px var(--sep);max-width:180px}
+.sc-who .hint{font-size:12.5px;color:var(--label-3)}
+.sc-quick{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.mygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:7px;margin-bottom:4px}
+.myday{background:var(--card);border-radius:14px;padding:8px 8px 9px}
+.myday__d{font-size:12.5px;color:var(--label-2);text-align:center;margin-bottom:6px}
+.myday__d b{color:var(--label);font-weight:600}
+.myday__d.sun,.myday__d.sun b{color:var(--red)}
+.myday .two{display:flex;gap:5px}
+.myday .two button{flex:1;padding:7px 0;border-radius:9px;font-size:12.5px;font-weight:500;background:var(--fill);color:var(--label-2)}
+.myday .two button.nob[aria-pressed="true"]{background:var(--red);color:#fff;font-weight:700}
+.sctbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:16px;background:var(--card)}
+.sctbl{border-collapse:collapse;width:100%;font-size:13px}
+.sctbl th,.sctbl td{padding:7px 10px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--sep)}
+.sctbl th{font-size:12px;color:var(--label-2);font-weight:600}
+.sctbl th.d,.sctbl td.d{text-align:left;position:sticky;left:0;background:var(--card);z-index:1}
+.sctbl tr.best td.d{background:var(--accent-soft)}
+.sctbl tr:last-child td{border-bottom:none}
+.sctbl td.on{color:var(--accent);font-weight:700}
+.sctbl td.no{color:var(--label-3)}
+.sctbl td.d.sun{color:var(--red)}
+.sctbl tr.best td{background:var(--accent-soft)}
+.sctbl .cnt{font-weight:700}
+.songcard{background:var(--card);border-radius:18px;padding:12px 14px 13px;margin-bottom:9px}
+.songcard__h{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+.songcard__h b{font-size:15.5px;font-weight:600}
+.songcard__h .sub{font-size:12.5px;color:var(--label-2)}
+.okchips{display:flex;flex-wrap:wrap;gap:6px}
+.okchip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;padding:5px 11px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent);font-weight:600}
+.okchip.part{background:var(--fill);color:var(--label-2);font-weight:500}
+.okchip .miss{font-weight:400;opacity:.8}
+.sc-none{font-size:13px;color:var(--label-2);padding:2px 0 4px;line-height:1.6}
+.sc-hint{font-size:13px;color:var(--label-2);margin:0 0 10px;line-height:1.6}
+.sc-hint b{color:var(--label);font-weight:600}
+.warn{color:var(--red)}
+.sctbl td.x{color:var(--red);opacity:.65;font-weight:600}
+@media (max-width:480px){
+  .mygrid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+  .sc-who select{max-width:140px}
+}
+</style>
+</head>
+<body>
+
+<!-- 감 그림 (한 번 정의해서 여러 곳에 씀) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gamFruit" viewBox="-20 -22 40 40">
+    <path d="M0 -13 L0 -20" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>
+    <ellipse cx="0" cy="2" rx="17" ry="15" fill="var(--fruit)"/>
+    <ellipse cx="-6.5" cy="-3" rx="5" ry="3.2" fill="var(--fruit-hi)" opacity=".55"/>
+    <path d="M0 -13 L7 -16.5 L4.5 -10 L11 -8.5 L3.5 -7 L0 -2.5 L-3.5 -7 L-11 -8.5 L-4.5 -10 L-7 -16.5 Z" fill="var(--calyx)"/>
+  </symbol>
+  <!-- 구름무늬 (선으로만) -->
+  <symbol id="gamCloud" viewBox="0 0 120 56">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M8 44 H104 C114 44 116 32 106 30 C108 18 94 14 88 22 C86 8 66 6 62 18 C56 10 42 12 42 24 C32 20 24 28 28 36 C18 34 10 38 8 44 Z"/>
+      <path d="M50 30 C50 24 58 22 60 28 C61 32 56 34 54 31"/>
+      <path d="M76 26 C77 20 85 20 86 26 C86 30 81 31 80 28"/>
+      <path d="M30 44 C36 40 44 40 48 44"/>
+    </g>
+  </symbol>
+</svg>
+
+<div id="gate">
+  <button class="gbtn glass gate__theme themeBtn" type="button" aria-label="화면 밝기 바꾸기"></button>
+  <div class="cloud" style="top:26px;left:-10px;width:130px" aria-hidden="true"><svg viewBox="0 0 120 56"><use href="#gamCloud"/></svg></div>
+  <div class="cloud" style="bottom:38px;right:-6px;width:150px" aria-hidden="true"><svg viewBox="0 0 120 56"><use href="#gamCloud"/></svg></div>
+  <!-- 보름달 + 수묵 감나무 가지 -->
+  <svg class="hero" viewBox="0 0 440 280" aria-hidden="true">
+    <defs>
+      <filter id="wash" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="5"/>
+        <feGaussianBlur stdDeviation="2.2"/>
+      </filter>
+      <filter id="brush" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/>
+      </filter>
+      <radialGradient id="moonGrad" cx="45%" cy="40%" r="60%">
+        <stop offset="0" stop-color="var(--moon-hi)"/>
+        <stop offset=".75" stop-color="var(--moon)"/>
+        <stop offset="1" stop-color="var(--moon)" stop-opacity=".75"/>
+      </radialGradient>
+      <path id="leaf" d="M0 0 C7 -7 20 -7 28 0 C20 6 7 6 0 0 Z"/>
+    </defs>
+
+    <!-- 달 -->
+    <circle cx="196" cy="150" r="92" fill="var(--moon)" filter="url(#wash)" opacity=".28"/>
+    <circle cx="196" cy="150" r="82" fill="url(#moonGrad)" filter="url(#wash)" opacity=".9"/>
+
+    <!-- 가지 (굵기를 줄여가며 겹쳐 그려 붓 느낌) -->
+    <g fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" filter="url(#brush)">
+      <path d="M448 6 C420 14 398 30 372 40" stroke-width="10"/>
+      <path d="M376 38 C346 52 326 50 300 66 C280 78 260 78 238 90" stroke-width="6.5"/>
+      <path d="M240 89 C214 102 190 100 164 112 C146 120 128 118 108 128" stroke-width="4"/>
+      <path d="M110 127 C92 136 80 134 66 142" stroke-width="2.4"/>
+      <path d="M372 40 C380 58 384 78 378 100" stroke-width="3.5"/>
+      <path d="M378 98 C374 112 366 122 356 128" stroke-width="2"/>
+      <path d="M300 66 C306 86 304 104 296 122" stroke-width="3"/>
+      <path d="M238 90 C236 110 244 126 240 146" stroke-width="2.6"/>
+      <path d="M200 102 C196 118 186 128 176 136" stroke-width="2"/>
+      <path d="M150 116 C150 132 142 146 132 154" stroke-width="2"/>
+      <path d="M404 22 C410 40 424 50 432 58" stroke-width="3"/>
+    </g>
+
+    <!-- 먹 잎 -->
+    <g fill="var(--ink)" filter="url(#brush)">
+      <use href="#leaf" transform="translate(352 44) rotate(-150)"/>
+      <use href="#leaf" transform="translate(356 46) rotate(-110) scale(.85)"/>
+      <use href="#leaf" transform="translate(382 70) rotate(20) scale(.9)"/>
+      <use href="#leaf" transform="translate(384 90) rotate(60) scale(.8)" fill="var(--ink-soft)"/>
+      <use href="#leaf" transform="translate(318 58) rotate(-160) scale(.95)"/>
+      <use href="#leaf" transform="translate(302 86) rotate(30) scale(.8)" fill="var(--ink-soft)"/>
+      <use href="#leaf" transform="translate(270 78) rotate(-120) scale(.9)"/>
+      <use href="#leaf" transform="translate(248 110) rotate(40) scale(.85)"/>
+      <use href="#leaf" transform="translate(236 118) rotate(150) scale(.7)" fill="var(--ink-soft)"/>
+      <use href="#leaf" transform="translate(214 98) rotate(-140) scale(.9)"/>
+      <use href="#leaf" transform="translate(172 110) rotate(-160) scale(.85)"/>
+      <use href="#leaf" transform="translate(150 132) rotate(110) scale(.8)"/>
+      <use href="#leaf" transform="translate(120 124) rotate(-130) scale(.8)" fill="var(--ink-soft)"/>
+      <use href="#leaf" transform="translate(84 134) rotate(-170) scale(.75)"/>
+      <use href="#leaf" transform="translate(80 136) rotate(140) scale(.7)"/>
+      <use href="#leaf" transform="translate(420 42) rotate(40) scale(.8)"/>
+    </g>
+
+    <!-- 감 -->
+    <use href="#gamFruit" x="364" y="116" width="28" height="28"/>
+    <use href="#gamFruit" x="340" y="120" width="24" height="24"/>
+    <use href="#gamFruit" x="284" y="116" width="28" height="28"/>
+    <use href="#gamFruit" x="226" y="140" width="30" height="30"/>
+    <use href="#gamFruit" x="162" y="130" width="26" height="26"/>
+    <use href="#gamFruit" x="120" y="148" width="26" height="26"/>
+    <use href="#gamFruit" x="420" y="52" width="24" height="24"/>
+
+    <!-- 작은 낙관 -->
+    <g transform="translate(300 178)">
+      <rect width="17" height="17" rx="2" fill="var(--seal)"/>
+      <text x="8.5" y="12.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFF6EC" font-family="Gowun Batang, serif">감</text>
+    </g>
+  </svg>
+  <div class="plate glass">
+    <h1><span class="seal">감</span>GAM</h1>
+    <p class="plate__sub">Groove &amp; Mood · 경북대 밴드동아리</p>
+    <p class="plate__lead">게시판에 표시될 이름을 알려 주세요. 실명과 기수를 함께 적어 주시면 좋아요.</p>
+    <input id="nickIn" type="text" autocomplete="nickname" maxlength="20" placeholder="예: 김상오 18기" aria-label="이름">
+    <div class="gate__err" id="gateErr"></div>
+    <button class="btn btn--fill btn--wide" id="enter">들어가기</button>
+    <p class="gate__foot">이름은 이 기기에 저장되어 다음부터는 바로 들어와집니다.</p>
+  </div>
+  <div class="saekdong saekdong--gate" aria-hidden="true"></div>
+</div>
+
+<div id="app" class="hide">
+  <header class="nav glass" id="nav">
+    <div class="nav__in">
+      <div class="brand"><span class="seal">감</span>GAM</div>
+      <div class="nav__right">
+        <span class="adminPill hide" id="adminBadge">관리자</span>
+        <button class="gbtn glass" id="meBtn" aria-label="설정"><span class="avatar" id="meAvatar"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="stateBar"></div>
+
+    <section id="listView">
+      <div class="lt">
+        <h1 id="bTitle"></h1>
+        <div class="lt__act">
+          <button class="gbtn glass hide" id="xlsxBtn" title="엑셀로 받기" aria-label="엑셀로 받기"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></button>
+          <button class="gbtn gbtn--accent" id="newBtn" aria-label="글 쓰기"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+      </div>
+      <p class="lt__desc" id="bDesc"></p>
+      <div id="list"></div>
+      <section id="stageView" class="hide"></section>
+      <section id="schedView" class="hide"></section>
+    </section>
+
+    <section id="detailView" class="hide"></section>
+  </main>
+
+  <nav class="tabbar glass" role="tablist">
+    <button class="tab" role="tab" data-b="notice"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l6 4V6L7 10H4z"/><path d="M16.5 9a4 4 0 0 1 0 6"/><path d="M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span class="tl">공지</span><span class="ts">공지</span></button>
+    <button class="tab" role="tab" data-b="setlist"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span class="tl">선곡회의</span><span class="ts">선곡</span></button>
+    <button class="tab" role="tab" data-b="stage"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M9.5 9.5V20M15 9.5V20"/></svg><span class="tl">현황판</span><span class="ts">현황</span></button>
+    <button class="tab" role="tab" data-b="sched"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.8h17M8 2.8v3.4M16 2.8v3.4"/><path d="m8.8 14.6 2.2 2.2 4-4.4"/></svg><span class="tl">합주일정</span><span class="ts">합주</span></button>
+    <button class="tab" role="tab" data-b="free"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 9.5a6 6 0 0 1-8.7 5.3L3 16l.9-3.1A6 6 0 1 1 15 9.5z"/><path d="M17.6 8.3A6 6 0 0 1 20.1 17l.9 3.1-3.3-1.2a6 6 0 0 1-7.4-1.4"/></svg><span class="tl">잡담</span><span class="ts">잡담</span></button>
+    <button class="tab" role="tab" data-b="suggest"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg><span class="tl">건의사항</span><span class="ts">건의</span></button>
+  </nav>
+
+  <!-- 글쓰기 시트 -->
+  <div class="sheet-wrap hide" id="composeSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="scrim" data-close="compose"></div>
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="sheet__head">
+        <button type="button" class="textbtn" id="cancel">취소</button>
+        <b id="sheetTitle">새 글</b>
+        <button type="submit" form="form" class="textbtn textbtn--bold" id="submit">올리기</button>
+      </div>
+      <form id="form">
+        <div class="group">
+          <label class="frow"><span id="labTitle">제목</span><input id="fTitle" maxlength="80" required></label>
+          <label class="frow" id="wrapArtist"><span>아티스트</span><input id="fArtist" maxlength="60"></label>
+        </div>
+        <div id="wrapPick" class="pickbox hide" data-scope="new"></div>
+        <div class="group">
+          <label class="frow"><span id="labBody">내용</span><textarea id="fBody" maxlength="4000"></textarea></label>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 곡 추가 시트 (현황판) -->
+  <div class="sheet-wrap hide" id="songPickSheet" role="dialog" aria-modal="true" aria-label="곡 추가">
+    <div class="scrim" data-close="songpick"></div>
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="sheet__head">
+        <button type="button" class="textbtn" data-close="songpick">취소</button>
+        <b>곡 추가</b>
+        <button type="button" class="textbtn textbtn--bold" id="songPickAdd">추가</button>
+      </div>
+      <div class="group" id="songPickList"></div>
+      <p class="note">선곡회의에 올라온 곡이에요. 여러 개를 골라서 한 번에 올릴 수 있어요.</p>
+      <button type="button" class="btn btn--wide" id="songManual">직접 입력해서 추가</button>
+    </div>
+  </div>
+
+  <!-- 인원 추가 시트 (현황판) -->
+  <div class="sheet-wrap hide" id="memberSheet" role="dialog" aria-modal="true" aria-label="인원 추가">
+    <div class="scrim" data-close="member"></div>
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="sheet__head">
+        <button type="button" class="textbtn" data-close="member">취소</button>
+        <b>인원 추가</b>
+        <button type="button" class="textbtn textbtn--bold" id="memberAdd">추가</button>
+      </div>
+      <div class="group">
+        <label class="frow"><span>이름</span><input id="memberName" maxlength="20" placeholder="예: 김상오 18기"></label>
+      </div>
+      <div class="pickbox" id="memberSess"></div>
+      <p class="note">고른 세션 상자에 들어가요. 여러 세션을 할 수 있으면 여러 개를 골라 주세요.</p>
+    </div>
+  </div>
+
+  <!-- 설정 시트 -->
+  <div class="sheet-wrap hide" id="settingsSheet" role="dialog" aria-modal="true" aria-label="설정">
+    <div class="scrim" data-close="settings"></div>
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="sheet__head">
+        <span style="width:44px"></span>
+        <b>설정</b>
+        <button type="button" class="textbtn textbtn--bold" data-close="settings">완료</button>
+      </div>
+      <div class="group">
+        <label class="row srow"><span>이름</span><input id="nickEdit" maxlength="20" placeholder="이름을 입력해 주세요"></label>
+      </div>
+      <p class="note">게시판에 표시되는 이름이에요. 실명과 기수를 함께 적어 주세요.</p>
+      <div class="group">
+        <div class="row srow"><span>화면</span>
+          <div class="seg" role="group" aria-label="화면 밝기">
+            <button type="button" data-theme-set="light">밝게</button>
+            <button type="button" data-theme-set="dark">어둡게</button>
+          </div>
+        </div>
+      </div>
+      <div class="group" style="margin-top:12px">
+        <button type="button" class="row srow" id="adminBtn"><span>관리자 모드</span><span class="val"><span id="adminState">꺼짐</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></span></button>
+      </div>
+      <p class="note" style="margin-top:8px">내가 쓴 글과 댓글은 누구나 수정할 수 있어요. 관리자는 모든 글·댓글을 수정하거나 삭제할 수 있어요.</p>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+/* ==========================================================
+   Firebase 설정
+   ========================================================== */
+
+// Firebase 설정 — 콘솔에서 복사한 값으로 통째로 교체
+const firebaseConfig = {
+apiKey: "AIzaSyDzGWjDCLAYQ2ypqDGNl66Dhz55sOeijNE",
+  authDomain: "gam-47d14.firebaseapp.com",
+  projectId: "gam-47d14",
+  storageBucket: "gam-47d14.firebasestorage.app",
+  messagingSenderId: "724349018147",
+  appId: "1:724349018147:web:43cdfab4512c2bcf35d196",
+  measurementId: "G-PH8WMSGMST"
+};
+
+// ※ 관리자 코드는 이 파일이 아니라 firestore.rules 안에 있어요. (소스 보기로 안 보이게)
+
+/* ========================================================== */
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
+import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
+import {
+  getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, deleteField, getDoc, setDoc,
+  onSnapshot, query, orderBy, limit, arrayUnion, arrayRemove
+} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+
+const BOARDS = {
+  notice:{t:"공지", d:"연습 일정, 공연, 회비 같은 전달사항을 알려 드려요. 중요한 공지는 위에 고정됩니다.",
+          empty:"아직 올라온 공지가 없어요.", write:"새 공지", titleLab:"제목", bodyLab:"내용"},
+  setlist:{t:"선곡회의", d:"하고 싶은 곡을 올려 주세요. 곡을 누르면 원하는 세션에 지원할 수 있고, 누가 어디에 지원했는지 모두 볼 수 있어요.",
+          empty:"아직 제안된 곡이 없어요.", write:"곡 제안하기", titleLab:"곡명", bodyLab:"곡 소개 / 참고 링크 (선택)"},
+  stage:{t:"현황판", d:"공연에서 어떤 곡을 누가 맡는지 한눈에 볼 수 있어요. 곡과 인원 배치는 관리자가 합니다.",
+          empty:"", write:"", titleLab:"", bodyLab:""},
+  sched:{t:"합주일정", d:"안 되는 날만 오전·오후로 눌러 주세요. 나머지는 되는 날로 봅니다. 현황판 배치를 기준으로 곡마다 다 모이는 날을 찾아 드려요.",
+          empty:"", write:"", titleLab:"", bodyLab:""},
+  free:{t:"잡담", d:"공연 후기, 추천 곡, 합주 얘기, 소소한 일상까지 자유롭게 이야기해 주세요.",
+          empty:"아직 올라온 이야기가 없어요.", write:"새 글", titleLab:"제목", bodyLab:"내용"},
+  suggest:{t:"건의사항", d:"동방, 회비, 운영, 분위기 등 바뀌었으면 하는 점을 편하게 남겨 주세요.",
+          empty:"아직 올라온 건의가 없어요.", write:"새 건의", titleLab:"제목", bodyLab:"내용"}
+};
+
+// 선곡회의 기본 세션 6개 (순서 = 화면·엑셀 표시 순서)
+const DEFAULT_SLOTS = [
+  {k:"vocal", label:"보컬"}, {k:"piano", label:"피아노"}, {k:"drum", label:"드럼"},
+  {k:"guitar1", label:"메인기타"}, {k:"guitar2", label:"세컨기타"}, {k:"bass", label:"베이스"}
+];
+// 직접 추가하는 세션은 최대 6개 (x1~x6 칸에 저장)
+const CUSTOM_KEYS = ["x1","x2","x3","x4","x5","x6"];
+const slotsOf = p => (Array.isArray(p.slots) && p.slots.length) ? p.slots : DEFAULT_SLOTS;
+
+const ICON = {
+  chevR: '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg>',
+  chevL: '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  pin:   '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 6 3 3v1H7v-1l3-3-1-6z"/><path d="M12 14v6"/></svg>',
+  send:  '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 11.5 12 5.5l6 6"/></svg>',
+  sun:   '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  moon:  '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
+};
+
+const $ = id => document.getElementById(id);
+let db = null, auth = null, uid = null, admin = false;
+let posts = [], board = "notice", openId = null;
+let loaded = false, readOnly = false;
+let editing = null, draft = {}, cmtDraft = "";
+
+/* ---------- 화면 밝기 (밝게 ↔ 어둡게) ---------- */
+const theme = () => document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+function paintTheme(){
+  document.querySelectorAll(".themeBtn").forEach(b => { b.innerHTML = theme() === "dark" ? ICON.sun : ICON.moon; });
+  document.querySelectorAll("[data-theme-set]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.themeSet === theme())));
+  const m = document.querySelector('meta[name="theme-color"]');
+  if(m) m.content = theme() === "dark" ? "#000000" : "#F5F2EC";
+}
+function setTheme(next){
+  document.documentElement.setAttribute("data-theme", next);
+  try{ localStorage.setItem("gam.theme", next); }catch(e){}
+  paintTheme();
+}
+document.querySelectorAll(".themeBtn").forEach(b => b.addEventListener("click", () => setTheme(theme() === "dark" ? "light" : "dark")));
+document.querySelectorAll("[data-theme-set]").forEach(b => b.addEventListener("click", () => setTheme(b.dataset.themeSet)));
+paintTheme();
+
+/* ---------- 이름(닉네임) 저장 ---------- */
+let memNick = "";
+const nick = () => { try{ return localStorage.getItem("gam.nick") || memNick; }catch(e){ return memNick; } };
+function saveNick(v){
+  v = String(v || "").trim().slice(0, 20);
+  if(!v) return false;
+  memNick = v;
+  try{ localStorage.setItem("gam.nick", v); }catch(e){}
+  return true;
+}
+function askNick(force){
+  if(nick() && !force){ paintNick(); return; }
+  const v = prompt("게시판에 표시될 이름을 적어 주세요. (예: 김상오 18기)", nick());
+  if(v !== null) saveNick(v);
+  paintNick(); render();
+}
+// 이름 첫 글자로 만든 동그라미 (사람마다 색이 달라요)
+const AV_COLORS = ["#E0622A","#34A0A4","#5E7CE2","#D4497A","#3E9B5A","#9B6ADE","#D9A21B","#6B7A8F"];
+function avColor(id){ let h = 0; String(id || "").split("").forEach(c => { h = (h * 31 + c.charCodeAt(0)) >>> 0; }); return AV_COLORS[h % AV_COLORS.length]; }
+const initial = n => (String(n || "?").trim()[0] || "?");
+function avatarHTML(name, id, cls){
+  return '<span class="avatar ' + (cls || "") + '" style="--av:' + avColor(id || name) + '">' + esc(initial(name)) + '</span>';
+}
+function paintNick(){
+  const el = $("meAvatar");
+  el.textContent = initial(nick());
+  el.style.setProperty("--av", avColor(uid || nick()));
+  if(document.activeElement !== $("nickEdit")) $("nickEdit").value = nick();
+}
+$("nickEdit").addEventListener("change", () => {
+  if(saveNick($("nickEdit").value)){ paintNick(); render(); toast("이름을 바꿨어요."); }
+  else $("nickEdit").value = nick();
+});
+$("nickEdit").addEventListener("keydown", e => { if(e.key === "Enter" && !e.isComposing) $("nickEdit").blur(); });
+
+// 이 기기의 로그인 ID (익명 로그인). 세션 지원·태그에 쓰여요.
+const myId = () => uid;
+
+/* ---------- 시트 열고 닫기 ---------- */
+function openSheet(id){ $(id).classList.remove("hide"); document.documentElement.classList.add("lock"); }
+function closeSheet(id){
+  $(id).classList.add("hide");
+  if(document.querySelectorAll(".sheet-wrap:not(.hide)").length === 0) document.documentElement.classList.remove("lock");
+}
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-close]");
+  if(!c) return;
+  if(c.dataset.close === "compose") closeForm();
+  else if(c.dataset.close === "songpick") closeSheet("songPickSheet");
+  else if(c.dataset.close === "member") closeSheet("memberSheet");
+  else closeSheet("settingsSheet");
+});
+document.addEventListener("keydown", e => {
+  if(e.key !== "Escape") return;
+  if(!$("settingsSheet").classList.contains("hide")) closeSheet("settingsSheet");
+  else if(!$("songPickSheet").classList.contains("hide")) closeSheet("songPickSheet");
+  else if(!$("composeSheet").classList.contains("hide")) closeForm();
+});
+$("meBtn").addEventListener("click", () => { paintNick(); paintAdmin(); openSheet("settingsSheet"); });
+
+/* ---------- 입장 ---------- */
+function show(){
+  $("gate").classList.add("hide");
+  $("app").classList.remove("hide");
+  paintNick();
+  route();
+  boot();
+}
+$("enter").addEventListener("click", () => {
+  if(!saveNick($("nickIn").value)){
+    $("gateErr").textContent = "이름을 입력해 주세요.";
+    $("nickIn").focus();
+    return;
+  }
+  $("gateErr").textContent = "";
+  show();
+});
+$("nickIn").addEventListener("keydown", e => { if(e.key === "Enter" && !e.isComposing) $("enter").click(); });
+
+// 스크롤하면 상단 바가 유리처럼 바뀌어요
+const onScroll = () => $("nav").classList.toggle("scrolled", window.scrollY > 4);
+window.addEventListener("scroll", onScroll, { passive: true });
+
+/* ---------- 관리자 ---------- */
+function paintAdmin(){
+  $("adminBadge").classList.toggle("hide", !admin);
+  $("adminState").textContent = admin ? "켜짐" : "꺼짐";
+}
+$("adminBtn").addEventListener("click", async () => {
+  if(!db || !uid) return toast("아직 연결 중이에요. 잠시 후 다시 눌러 주세요.");
+  if(admin){
+    if(!confirm("이 기기에서 관리자 모드를 끌까요?")) return;
+    try{ await deleteDoc(doc(db, "admins", uid)); admin = false; editing = null; paintAdmin(); render(); toast("관리자 모드를 껐어요."); }
+    catch(err){ console.error(err); toast("관리자 모드를 끄지 못했어요."); }
+    return;
+  }
+  const code = prompt("관리자 코드를 입력해 주세요.");
+  if(code === null || !code.trim()) return;
+  try{
+    // 코드가 맞는지는 Firestore 보안 규칙이 서버에서 확인해요. 틀리면 거절됩니다.
+    await setDoc(doc(db, "admins", uid), { code: code.trim(), at: Date.now() });
+    admin = true; paintAdmin(); render(); toast("관리자 모드가 켜졌어요.");
+  }catch(err){
+    console.error(err);
+    toast(err && err.code === "permission-denied" ? "코드가 올바르지 않아요." : "확인하지 못했어요. 다시 시도해 주세요.");
+  }
+});
+
+/* ---------- 주소(#/게시판/글ID)로 화면 전환 ---------- */
+function route(){
+  const m = location.hash.match(/^#\/(notice|setlist|stage|sched|free|suggest)(?:\/([\w-]+))?$/);
+  const b = m ? m[1] : "notice";
+  if(b !== board || !$("bTitle").textContent){ board = b; paintBoard(); }
+  const id = (m && m[2]) || null;
+  if(id !== openId){ editing = null; draft = {}; cmtDraft = ""; }
+  openId = id;
+  render();
+  window.scrollTo(0, 0); onScroll();
+}
+window.addEventListener("hashchange", route);
+const go = (b, id) => { location.hash = "#/" + b + (id ? "/" + id : ""); };
+
+function paintBoard(){
+  const c = BOARDS[board];
+  $("bTitle").textContent = c.t;
+  $("bDesc").textContent = c.d;
+  $("newBtn").setAttribute("aria-label", c.write); $("newBtn").title = c.write;
+  $("sheetTitle").textContent = c.write;
+  $("labTitle").textContent = c.titleLab;
+  $("labBody").textContent = c.bodyLab;
+  const wideB = (board === "stage" || board === "sched");
+  $("newBtn").classList.toggle("hide", wideB);
+  document.querySelector("main").classList.toggle("wide", wideB);
+  $("wrapArtist").classList.toggle("hide", board !== "setlist");
+  $("wrapPick").classList.toggle("hide", board !== "setlist");
+  $("xlsxBtn").classList.toggle("hide", board !== "setlist");
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.b === board)));
+}
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => go(t.dataset.b)));
+
+/* ---------- 세션 구성 고르기 (글쓰기·관리자 수정 공용) ---------- */
+// pick = { off: 뺀 기본 세션 key 목록, custom: [{k,label}] }
+const picks = { new: null, edit: null };
+const freshPick = () => ({ off: [], custom: [] });
+function pickFromSlots(slots){
+  const keys = slots.map(s => s.k);
+  return {
+    off: DEFAULT_SLOTS.filter(s => !keys.includes(s.k)).map(s => s.k),
+    custom: slots.filter(s => CUSTOM_KEYS.includes(s.k)).map(s => ({ k: s.k, label: s.label }))
+  };
+}
+function slotsFromPick(pk){
+  return [ ...DEFAULT_SLOTS.filter(s => !pk.off.includes(s.k)), ...pk.custom ];
+}
+function pickHTML(scope){
+  const pk = picks[scope];
+  let h = '<span class="lab">세션 구성 — 필요 없는 세션은 눌러서 빼고, 필요한 세션은 추가해 주세요. 같은 세션도 여러 개 넣을 수 있어요.</span><div class="pick">';
+  h += DEFAULT_SLOTS.map(s => {
+    const off = pk.off.includes(s.k);
+    return '<button type="button" class="pk' + (off ? " off" : "") + '" data-pk="toggle" data-k="' + s.k + '" aria-pressed="' + !off + '">' + esc(s.label) + '</button>';
+  }).join("");
+  h += pk.custom.map(s => '<button type="button" class="pk custom" data-pk="remove" data-k="' + esc(s.k) + '" title="빼기">' +
+    esc(s.label) + '<span class="rm">×</span></button>').join("");
+  h += '</div>';
+  if(pk.custom.length < CUSTOM_KEYS.length){
+    h += '<div class="pick-add"><input data-pkin="1" maxlength="12" placeholder="세션 추가 (예: 보컬, 코러스)">' +
+         '<button type="button" class="btn btn--sm" data-pk="add">추가</button></div>';
+  }
+  return h;
+}
+function paintPick(scope){
+  const box = scope === "new" ? $("wrapPick") : $("detailView").querySelector('[data-scope="edit"]');
+  if(box) box.innerHTML = pickHTML(scope);
+}
+function pickAction(scope, act, key, box){
+  const pk = picks[scope];
+  if(!pk) return;
+  if(act === "toggle"){
+    if(pk.off.includes(key)) pk.off = pk.off.filter(k => k !== key);
+    else {
+      if(slotsFromPick(pk).length <= 1) return toast("세션은 하나 이상 있어야 해요.");
+      pk.off = [...pk.off, key];
+    }
+  } else if(act === "remove"){
+    if(slotsFromPick(pk).length <= 1) return toast("세션은 하나 이상 있어야 해요.");
+    pk.custom = pk.custom.filter(s => s.k !== key);
+  } else if(act === "add"){
+    const inp = box.querySelector("[data-pkin]");
+    const label = String(inp && inp.value || "").trim().slice(0, 12);
+    if(!label) return inp && inp.focus();
+    const all = [...DEFAULT_SLOTS, ...pk.custom];
+    const norm = t => t.replace(/\s/g,"").replace(/\d+$/,"");
+    const base = label.replace(/\s*\d+$/,"");
+    const offDefault = DEFAULT_SLOTS.find(s => pk.off.includes(s.k) && norm(s.label) === norm(label));
+    if(offDefault){
+      // 빼 두었던 기본 세션이면 다시 켜기
+      pk.off = pk.off.filter(k => k !== offDefault.k);
+    } else {
+      const k = CUSTOM_KEYS.find(k => !pk.custom.some(s => s.k === k));
+      if(!k) return toast("세션은 최대 6개까지 추가할 수 있어요.");
+      // 같은 세션이 이미 있으면 "보컬 2", "보컬 3"처럼 번호를 붙여 구분
+      const active = slotsFromPick(pk);
+      const n = active.filter(s => norm(s.label) === norm(base)).length;
+      const finalLabel = n ? (base + " " + (n + 1)) : label;
+      pk.custom = [...pk.custom, { k, label: finalLabel.slice(0, 12) }];
+    }
+  }
+  paintPick(scope);
+  if(act === "add"){ const n = box.querySelector("[data-pkin]"); if(n) n.focus(); }
+}
+function bindPick(box){
+  box.addEventListener("click", e => {
+    const b = e.target.closest("[data-pk]");
+    if(!b) return;
+    e.preventDefault();
+    const pbox = b.closest("[data-scope]");
+    pickAction(pbox.dataset.scope, b.dataset.pk, b.dataset.k, pbox);
+  });
+  box.addEventListener("keydown", e => {
+    if(e.key !== "Enter" || e.isComposing || !e.target.matches("[data-pkin]")) return;
+    e.preventDefault();
+    const pbox = e.target.closest("[data-scope]");
+    pickAction(pbox.dataset.scope, "add", null, pbox);
+  });
+}
+bindPick($("wrapPick"));
+
+/* ---------- 글쓰기 ---------- */
+function openForm(){
+  if(readOnly) return toast("지금은 읽기만 할 수 있어요.");
+  if(!uid) return toast("아직 연결 중이에요. 잠시 후 다시 눌러 주세요.");
+  if(!nick()){ askNick(true); if(!nick()) return; }
+  picks.new = freshPick(); paintPick("new");
+  openSheet("composeSheet");
+  setTimeout(() => $("fTitle").focus(), 250);
+}
+function closeForm(){
+  closeSheet("composeSheet");
+  $("fTitle").value = ""; $("fArtist").value = ""; $("fBody").value = "";
+  picks.new = freshPick(); $("wrapPick").innerHTML = "";
+}
+$("newBtn").addEventListener("click", openForm);
+$("cancel").addEventListener("click", closeForm);
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const title = $("fTitle").value.trim();
+  if(!title){ $("fTitle").focus(); return; }
+  if(!db || !uid) return;
+  const data = {
+    board,
+    title,
+    artist: board === "setlist" ? $("fArtist").value.trim() : "",
+    body: $("fBody").value.trim(),
+    author: nick() || "익명",
+    authorId: uid,
+    createdAt: Date.now(),
+    pinned: false,
+    votes: {},          // 예전 규칙 호환용 (안 씀)
+    sessions: {},       // 선곡회의 세션 지원자
+    comments: []
+  };
+  if(board === "setlist") data.slots = slotsFromPick(picks.new || freshPick());
+  $("submit").disabled = true;
+  try{
+    await addDoc(collection(db, "posts"), data);
+    closeForm(); toast("글을 올렸어요.");
+  }catch(err){ fail(err, "글을 올리지 못했어요."); }
+  $("submit").disabled = false;
+});
+
+/* ---------- 엑셀로 받기 (선곡회의) ---------- */
+let xlsxLib = null;
+function loadXlsx(){
+  if(window.XLSX) return Promise.resolve(window.XLSX);
+  if(xlsxLib) return xlsxLib;
+  xlsxLib = new Promise((ok, no) => {
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
+    s.onload = () => ok(window.XLSX);
+    s.onerror = () => { xlsxLib = null; no(new Error("xlsx load failed")); };
+    document.head.appendChild(s);
+  });
+  return xlsxLib;
+}
+const ymd = ms => { const d = new Date(ms || Date.now()); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); };
+const shortTag = id => id ? "#" + String(id).slice(-4) : "";
+
+$("xlsxBtn").addEventListener("click", async () => {
+  const songs = posts.filter(p => p.board === "setlist").sort((a,b) => (a.createdAt||0) - (b.createdAt||0));
+  if(!songs.length) return toast("아직 제안된 곡이 없어요.");
+  $("xlsxBtn").disabled = true;
+  try{
+    const XLSX = await loadXlsx();
+
+    // 시트 1: 곡별 세션 — 기본 6개는 열로, 추가 세션은 한 칸에 모아서. 뺀 세션은 "—"
+    const head1 = ["번호", "곡명", "아티스트", ...DEFAULT_SLOTS.map(s => s.label), "추가 세션", "빈 세션", "제안자", "제안일", "댓글 수"];
+    const rows1 = songs.map((p, i) => {
+      const sl = slotsOf(p), keys = sl.map(s => s.k);
+      const cols = DEFAULT_SLOTS.map(s => keys.includes(s.k) ? applicants(p, s.k).map(a => a.name).join(", ") : "—");
+      const extra = sl.filter(s => CUSTOM_KEYS.includes(s.k))
+        .map(s => s.label + ": " + (applicants(p, s.k).map(a => a.name).join(", ") || "없음")).join(" / ");
+      const emptyS = sl.filter(s => !applicants(p, s.k).length).map(s => s.label).join(", ");
+      return [i + 1, p.title, p.artist || "", ...cols, extra, emptyS || "없음", p.author || "익명", ymd(p.createdAt), (p.comments || []).length];
+    });
+    const ws1 = XLSX.utils.aoa_to_sheet([head1, ...rows1]);
+    ws1["!cols"] = [{wch:5},{wch:24},{wch:16}, ...DEFAULT_SLOTS.map(() => ({wch:16})), {wch:28},{wch:22},{wch:14},{wch:11},{wch:7}];
+    ws1["!autofilter"] = { ref: XLSX.utils.encode_range({ s:{r:0,c:0}, e:{r:rows1.length, c:head1.length-1} }) };
+
+    // 시트 2: 지원자별
+    const rows2 = [];
+    songs.forEach((p, i) => slotsOf(p).forEach(s =>
+      applicants(p, s.k).forEach(a => rows2.push([a.name, shortTag(a.id), i + 1, p.title, p.artist || "", s.label]))));
+    rows2.sort((a,b) => a[0].localeCompare(b[0], "ko") || a[2] - b[2]);
+    const ws2 = XLSX.utils.aoa_to_sheet([["이름", "태그", "곡 번호", "곡명", "아티스트", "세션"], ...rows2]);
+    ws2["!cols"] = [{wch:14},{wch:7},{wch:7},{wch:24},{wch:16},{wch:10}];
+
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws1, "곡별 세션");
+    XLSX.utils.book_append_sheet(wb, ws2, "지원자별");
+    const out = XLSX.write(wb, { bookType: "xlsx", type: "array" });
+    const url = URL.createObjectURL(new Blob([out], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
+    const link = document.createElement("a");
+    link.href = url; link.download = "GAM_setlist_" + ymd() + ".xlsx";   // 한글 파일명은 일부 브라우저에서 깨져서 영문으로
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast("엑셀 파일을 받았어요.");
+  }catch(err){
+    console.error(err);
+    toast("엑셀 파일을 만들지 못했어요. 인터넷 연결을 확인해 주세요.");
+  }
+  $("xlsxBtn").disabled = false;
+});
+
+/* ---------- 렌더 공통 ---------- */
+function esc(s){ return String(s ?? "").replace(/[&<>"']/g, m =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+const linkify = s => esc(s).replace(/https?:\/\/[^\s<]+/g, u => '<a href="' + u + '" target="_blank" rel="noopener">' + u + '</a>');
+
+function when(ms){
+  if(!ms) return "";
+  const d = new Date(ms), n = new Date(), s = (n - d) / 1000;
+  if(s < 60) return "방금";
+  if(s < 3600) return Math.floor(s/60) + "분 전";
+  if(s < 86400) return Math.floor(s/3600) + "시간 전";
+  const y = d.getFullYear() === n.getFullYear() ? "" : d.getFullYear() + ".";
+  return y + (d.getMonth()+1) + "." + d.getDate();
+}
+// 같은 이름을 다른 사람이 써도 구분되게, 기기마다 고유한 짧은 태그
+const tag = id => id ? '<span class="tag" title="작성한 기기 표시">' + esc(shortTag(id)) + '</span>' : "";
+
+function applicants(p, key){
+  const m = ((p.sessions || {})[key]) || {};
+  return Object.keys(m).filter(id => m[id])
+    .map(id => ({ id, name: m[id].name || "익명", at: m[id].at || 0 }))
+    .sort((a,b) => a.at - b.at);
+}
+
+function render(){
+  if(board === "stage" || board === "sched"){
+    $("detailView").classList.add("hide");
+    $("listView").classList.remove("hide");
+    $("list").classList.add("hide");
+    $("stageView").classList.toggle("hide", board !== "stage");
+    $("schedView").classList.toggle("hide", board !== "sched");
+    if(board === "stage") renderStage(); else renderSched();
+    return;
+  }
+  $("list").classList.remove("hide");
+  $("stageView").classList.add("hide");
+  $("schedView").classList.add("hide");
+  if(openId){
+    $("listView").classList.add("hide");
+    $("detailView").classList.remove("hide");
+    renderDetail();
+  } else {
+    $("detailView").classList.add("hide");
+    $("listView").classList.remove("hide");
+    renderList();
+  }
+}
+
+/* ---------- 목록 ---------- */
+function renderList(){
+  const list = $("list");
+  if(!loaded){ list.innerHTML = '<div class="empty">불러오는 중이에요…</div>'; return; }
+  let rows = posts.filter(p => p.board === board);
+  if(board === "notice"){
+    rows.sort((a,b) => (b.pinned?1:0) - (a.pinned?1:0) || (b.createdAt||0) - (a.createdAt||0));
+  } else {
+    rows.sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
+  }
+  if(!rows.length){
+    list.innerHTML = '<div class="empty">' + (board === "setlist" ? '<svg width="40" height="40" aria-hidden="true"><use href="#gamFruit"/></svg>' : "") +
+      '<b>' + esc(BOARDS[board].empty) + '</b>' + (readOnly ? "" : "오른쪽 위 + 버튼으로 첫 글을 남겨 주세요.") + '</div>';
+    return;
+  }
+  list.innerHTML = '<div class="group">' + rows.map(row).join("") + '</div>';
+}
+
+function row(p){
+  const cs = p.comments || [];
+  const pin = p.board === "notice" && p.pinned;
+  let h = '<a class="row" href="#/' + esc(p.board) + '/' + esc(p.id) + '"><div class="row__main">';
+  h += '<div class="row__t">' + (pin ? '<span class="pin" title="고정">' + ICON.pin + '</span>' : "") + esc(p.title);
+  if(p.artist) h += ' <span class="artist">· ' + esc(p.artist) + '</span>';
+  h += '</div>';
+  if(p.board === "setlist"){
+    h += '<div class="chips">' + slotsOf(p).map(s => {
+      const n = applicants(p, s.k).length;
+      return '<span class="chip' + (n ? " on" : "") + '">' + esc(s.label) + (n ? '<b>' + n + '</b>' : "") + '</span>';
+    }).join("") + '</div>';
+  } else if(p.body){
+    h += '<div class="row__pre">' + esc(p.body) + '</div>';
+  }
+  h += '<div class="row__meta"><b>' + esc(p.author || "익명") + '</b>' + tag(p.authorId) + ' · ' + esc(when(p.createdAt)) +
+       (cs.length ? " · 댓글 " + cs.length : "") + '</div>';
+  return h + '</div><span class="chev">' + ICON.chevR + '</span></a>';
+}
+
+/* ---------- 상세 ---------- */
+function renderDetail(){
+  const view = $("detailView");
+  // 다시 그려도 입력 중이던 칸의 포커스·커서를 유지
+  const ae = document.activeElement;
+  const focusF = ae && view.contains(ae) && ae.dataset ? ae.dataset.f : null;
+  const selS = focusF ? ae.selectionStart : null, selE = focusF ? ae.selectionEnd : null;
+
+  const backBtn = '<button class="back" data-act="back">' + ICON.chevL + esc(BOARDS[board].t) + '</button>';
+  if(!loaded){ view.innerHTML = backBtn + '<div class="empty">불러오는 중이에요…</div>'; return; }
+  const p = posts.find(x => x.id === openId);
+  if(!p){ view.innerHTML = backBtn + '<div class="empty"><b>글을 찾을 수 없어요.</b>삭제되었을 수 있어요.</div>'; return; }
+
+  const cs = p.comments || [];
+  const canAct = !readOnly && !!uid;
+  const isAdm = canAct && admin;
+  const isMine = canAct && !!p.authorId && p.authorId === uid;   // 내가 쓴 글
+  const canEdit = isAdm || isMine;
+  const isEditing = canEdit && editing === p.id;
+  let h = backBtn;
+
+  // 본문 (작성자나 관리자가 수정 중이면 수정 폼)
+  if(isEditing){
+    h += '<div class="sec-h"><b>글 수정</b></div>';
+    h += '<div class="group"><label class="frow"><span>' + esc(BOARDS[p.board].titleLab) + '</span><input data-f="eTitle" maxlength="80" value="' + esc(draft.eTitle) + '"></label>';
+    if(p.board === "setlist") h += '<label class="frow"><span>아티스트</span><input data-f="eArtist" maxlength="60" value="' + esc(draft.eArtist) + '"></label>';
+    h += '<label class="frow"><span>' + esc(BOARDS[p.board].bodyLab) + '</span><textarea data-f="eBody" maxlength="4000">' + esc(draft.eBody) + '</textarea></label></div>';
+    // 세션 구성 변경은 다른 사람의 지원 기록에 영향을 주므로 관리자만
+    if(p.board === "setlist" && isAdm) h += '<div class="pickbox" data-scope="edit" style="margin-top:12px">' + pickHTML("edit") + '</div>';
+    h += '<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px">' +
+         '<button class="btn" data-act="editCancel">취소</button><button class="btn btn--fill" data-act="editSave">저장</button></div>';
+  } else {
+    h += '<article class="group post">';
+    h += '<h2>' + (p.board === "notice" && p.pinned ? '<span class="pin" title="고정">' + ICON.pin + '</span>' : "") + esc(p.title) + '</h2>';
+    if(p.artist) h += '<p class="post__artist">' + esc(p.artist) + '</p>';
+    h += '<div class="post__meta"><b>' + esc(p.author || "익명") + '</b>' + tag(p.authorId) + ' · ' + esc(when(p.createdAt)) +
+         (p.editedAt ? ' · 수정됨' : '') + '</div>';
+    if(p.body) h += '<div class="post__body">' + linkify(p.body) + '</div>';
+    h += '</article>';
+  }
+
+  // 선곡회의: 세션 지원
+  if(p.board === "setlist"){
+    const me = myId();
+    const sl = slotsOf(p);
+    const filled = sl.filter(s => applicants(p, s.k).length).length;
+    h += '<div class="sec-h"><b>세션 지원</b><span>' + sl.length + '개 중 ' + filled + '개 지원</span></div><div class="group">';
+    h += sl.map(s => {
+      const list = applicants(p, s.k);
+      const mine = !!me && list.some(a => a.id === me);
+      let t = '<div class="row slot"><div class="row__main"><div class="slot__name">' + esc(s.label) +
+              (list.length ? '<span class="slot__cnt">' + list.length + '명</span>' : "") + '</div>';
+      t += list.length
+        ? '<div class="slot__who">' + list.map(a => '<span class="who' + (a.id === me ? " me" : "") + '">' + esc(a.name) + tag(a.id) +
+            (isAdm && a.id !== me ? '<button class="x" title="지원 빼기" aria-label="지원 빼기" data-act="kick" data-k="' + esc(s.k) + '" data-id="' + esc(a.id) + '">×</button>' : "") +
+          '</span>').join("") + '</div>'
+        : '<div class="slot__none">아직 지원자가 없어요</div>';
+      t += '</div>';
+      if(canAct){
+        t += '<button class="btn btn--sm' + (mine ? " btn--mine" : " btn--fill") + '" data-act="apply" data-k="' + esc(s.k) + '">' +
+             (mine ? "취소" : "지원") + '</button>';
+      }
+      return t + '</div>';
+    }).join("");
+    h += '</div>';
+  }
+
+  // 댓글
+  h += '<div class="sec-h"><b>댓글' + (cs.length ? " " + cs.length : "") + '</b></div><div class="group">';
+  h += cs.map((c,i) => {
+      const myC = canAct && !!c.authorId && c.authorId === uid;   // 내가 쓴 댓글
+      return '<div class="row cmt"><span class="cav">' + avatarHTML(c.author, c.authorId) + '</span><div class="row__main">' +
+      '<div class="cmt__h"><em>' + esc(c.author || "익명") + '</em>' + tag(c.authorId) +
+      '<time>' + esc(when(c.createdAt)) + (c.editedAt ? " · 수정됨" : "") + '</time>' +
+      ((isAdm || myC) ? '<span class="cmt__adm"><button data-act="editc" data-i="' + i + '">수정</button>' +
+               (isAdm ? '<button class="red" data-act="delc" data-i="' + i + '">삭제</button>' : "") + '</span>' : "") +
+      '</div><p>' + linkify(c.body) + '</p></div></div>';
+  }).join("");
+  if(!cs.length && !canAct) h += '<div class="row"><span style="color:var(--label-3);font-size:15px">아직 댓글이 없어요.</span></div>';
+  if(canAct){
+    h += '<div class="row composer"><input placeholder="' + (cs.length ? "댓글 달기" : "첫 댓글을 남겨 주세요") + '" data-f="cmt" maxlength="500" value="' + esc(cmtDraft) + '" aria-label="댓글">' +
+         '<button class="send" data-act="cmt" aria-label="등록">' + ICON.send + '</button></div>';
+  }
+  h += '</div>';
+
+  // 글 관리: 작성자는 수정만, 관리자는 수정·고정·삭제
+  if(canEdit && !isEditing){
+    h += '<div class="sec-h"><b>' + (isAdm ? "관리" : "내 글") + '</b></div><div class="group">';
+    h += '<button class="row actrow" data-act="edit"><span>글 수정</span>' + ICON.chevR + '</button>';
+    if(isAdm){
+      if(p.board === "notice") h += '<button class="row actrow" data-act="pin"><span>' + (p.pinned ? "고정 해제" : "위에 고정") + '</span>' + ICON.pin + '</button>';
+      h += '<button class="row actrow red" data-act="del"><span>글 삭제</span></button>';
+    }
+    h += '</div>';
+  }
+
+  view.innerHTML = h;
+  if(focusF){
+    const el = view.querySelector('[data-f="' + focusF + '"]');
+    if(el){ el.focus(); try{ el.setSelectionRange(selS, selE); }catch(e){} }
+  }
+}
+
+// 입력 중인 값 보관 (다른 사람이 글을 바꿔서 화면이 다시 그려져도 안 날아가게)
+$("detailView").addEventListener("input", e => {
+  const f = e.target.dataset && e.target.dataset.f;
+  if(!f) return;
+  if(f === "cmt") cmtDraft = e.target.value; else draft[f] = e.target.value;
+});
+bindPick($("detailView"));
+
+/* ---------- 동작 ---------- */
+$("detailView").addEventListener("click", async e => {
+  const b = e.target.closest("[data-act]");
+  if(!b) return;
+  const act = b.dataset.act;
+  if(act === "back"){ go(board); return; }
+  const p = posts.find(x => x.id === openId);
+  if(!db || !p) return;
+  if(!uid) return toast("아직 연결 중이에요. 잠시 후 다시 눌러 주세요.");
+  const ref = doc(db, "posts", p.id);
+
+  try{
+    if(act === "apply"){
+      if(!nick()){ askNick(true); if(!nick()) return; }
+      const key = b.dataset.k;
+      const mine = applicants(p, key).some(a => a.id === uid);
+      b.disabled = true;
+      await updateDoc(ref, { ["sessions." + key + "." + uid]: mine ? deleteField() : { name: nick(), at: Date.now() } });
+      const s = slotsOf(p).find(s => s.k === key);
+      toast(mine ? "지원을 취소했어요." : (s ? s.label : "") + "에 지원했어요.");
+    }
+    else if(act === "cmt"){
+      await addComment(p, $("detailView").querySelector('[data-f="cmt"]'));
+    }
+    /* ---- 작성자 본인 또는 관리자: 글 수정 ---- */
+    else if(act === "edit" || act === "editCancel" || act === "editSave"){
+      const canEditPost = admin || (!!p.authorId && p.authorId === uid);
+      if(!canEditPost) return;
+      if(act === "edit"){
+        editing = p.id; draft = { eTitle: p.title || "", eArtist: p.artist || "", eBody: p.body || "" };
+        picks.edit = admin ? pickFromSlots(slotsOf(p)) : null;
+        render(); window.scrollTo(0, 0);
+        const t = $("detailView").querySelector('[data-f="eTitle"]'); if(t) t.focus();
+      }
+      else if(act === "editCancel"){ editing = null; draft = {}; render(); }
+      else {
+        const title = String(draft.eTitle || "").trim();
+        if(!title) return toast("제목을 비워 둘 수는 없어요.");
+        const upd = {
+          title,
+          artist: p.board === "setlist" ? String(draft.eArtist || "").trim() : (p.artist || ""),
+          body: String(draft.eBody || "").trim(),
+          editedAt: Date.now()
+        };
+        if(admin && p.board === "setlist" && picks.edit){
+          const next = slotsFromPick(picks.edit), nextKeys = next.map(s => s.k);
+          const removed = slotsOf(p).map(s => s.k).filter(k => !nextKeys.includes(k));
+          const lost = removed.reduce((n, k) => n + applicants(p, k).length, 0);
+          if(lost && !confirm("뺀 세션에 지원한 사람이 " + lost + "명 있어요. 그 지원 기록도 함께 지워집니다. 저장할까요?")) return;
+          upd.slots = next;
+          removed.forEach(k => { upd["sessions." + k] = deleteField(); });
+        }
+        b.disabled = true;
+        await updateDoc(ref, upd);
+        editing = null; draft = {}; render(); toast("수정했어요.");
+      }
+    }
+    /* ---- 작성자 본인 또는 관리자: 댓글 수정 ---- */
+    else if(act === "editc"){
+      const i = Number(b.dataset.i), c = (p.comments || [])[i];
+      if(!c) return;
+      if(!(admin || (!!c.authorId && c.authorId === uid))) return;
+      const v = prompt("댓글 수정", c.body);
+      if(v === null || !v.trim() || v.trim() === c.body) return;
+      const next = p.comments.slice();
+      next[i] = { ...c, body: v.trim().slice(0, 500), editedAt: Date.now() };
+      // cEdit: 몇 번째 댓글을 고쳤는지 보안 규칙에 알려 주는 값
+      await updateDoc(ref, { comments: next, cEdit: i });
+      toast("댓글을 수정했어요.");
+    }
+    /* ---- 여기부터 관리자 전용 ---- */
+    else if(!admin){ return; }
+    else if(act === "kick"){
+      const name = (applicants(p, b.dataset.k).find(a => a.id === b.dataset.id) || {}).name || "";
+      if(!confirm(name + " 님을 이 세션에서 뺄까요?")) return;
+      await updateDoc(ref, { ["sessions." + b.dataset.k + "." + b.dataset.id]: deleteField() });
+    }
+    else if(act === "pin"){
+      await updateDoc(ref, { pinned: !p.pinned });
+      toast(p.pinned ? "고정을 해제했어요." : "위에 고정했어요.");
+    }
+    else if(act === "del"){
+      if(!confirm("이 글을 삭제할까요?")) return;
+      await deleteDoc(ref);
+      go(board); toast("삭제했어요.");
+    }
+    else if(act === "delc"){
+      if(!confirm("이 댓글을 삭제할까요?")) return;
+      const target = (p.comments || [])[Number(b.dataset.i)];
+      if(target) await updateDoc(ref, { comments: arrayRemove(target) });
+    }
+  }catch(err){ fail(err, "처리하지 못했어요."); render(); }
+});
+
+$("detailView").addEventListener("keydown", e => {
+  if(e.key !== "Enter" || e.isComposing) return;
+  const inp = e.target.closest('[data-f="cmt"]');
+  if(!inp) return;
+  e.preventDefault();
+  const p = posts.find(x => x.id === openId);
+  if(p) addComment(p, inp).catch(err => fail(err, "댓글을 남기지 못했어요."));
+});
+
+async function addComment(p, inp){
+  if(!inp || !uid) return;
+  const text = inp.value.trim();
+  if(!text) return;
+  if(!nick()){ askNick(true); if(!nick()) return; }
+  inp.disabled = true;
+  try{
+    await updateDoc(doc(db, "posts", p.id), {
+      comments: arrayUnion({ author: nick() || "익명", authorId: uid, body: text, createdAt: Date.now() })
+    });
+    cmtDraft = "";
+    const cur = $("detailView").querySelector('[data-f="cmt"]');
+    if(cur){ cur.value = ""; }
+  } finally {
+    const cur = $("detailView").querySelector('[data-f="cmt"]');
+    if(cur){ cur.disabled = false; cur.focus(); }
+  }
+}
+
+
+/* ==========================================================
+   밴드 세션 현황판
+   - 왼쪽: 세션별 인원 상자(자원 현황)  /  오른쪽: 전광판(곡 × 세션)
+   - boards/current 문서 하나에 저장. 보기는 누구나, 편집은 관리자만
+   ========================================================== */
+let stage = null;                 // 서버에서 받은 현황판
+let stageSel = null;              // 눌러서 고른 사람 {mid, song, k}
+let stageMode = "grid";           // grid | sess | stat
+try{ stageMode = localStorage.getItem("gam.stageMode") || "grid"; }catch(e){}
+let pickSel = [];                 // 곡 추가 시트에서 고른 글 id
+let memberSessSel = [];           // 인원 추가 시트에서 고른 세션
+
+const rid = pre => pre + Math.random().toString(36).slice(2, 8);
+const stageRef = () => doc(db, "boards", "current");
+const canStage = () => !readOnly && !!uid && admin;
+const norm = t => String(t || "").replace(/\s/g, "");
+
+function stageData(){
+  const d = stage || {};
+  return {
+    title: d.title || "밴드 세션 현황판",
+    sessions: (Array.isArray(d.sessions) && d.sessions.length) ? d.sessions : DEFAULT_SLOTS.map(x => ({ k: x.k, label: x.label })),
+    songs: Array.isArray(d.songs) ? d.songs : [],
+    members: (Array.isArray(d.members) ? d.members : []).map(m => ({ ...m, sess: Array.isArray(m.sess) ? m.sess : [] })),
+    assign: (d.assign && typeof d.assign === "object") ? d.assign : {}
+  };
+}
+const asg = (a, songId, k) => (((a || {})[songId] || {})[k] || []);
+// 이 곡에서 쓰지 않는(꺼 둔) 세션
+const offOf = song => Array.isArray(song.off) ? song.off : [];
+const isOff = (song, k) => offOf(song).includes(k);
+const mOf = (st, id) => st.members.find(x => x.id === id);
+const mName = (st, id) => { const m = mOf(st, id); return m ? m.name : "?"; };
+// 이 사람이 맡은 곡 수
+function songsOfMember(st, mid){
+  let n = 0;
+  st.songs.forEach(s => st.sessions.forEach(x => { if(asg(st.assign, s.id, x.k).includes(mid)) n++; }));
+  return n;
+}
+// 이 사람이 맡은 곡 목록 [{song, label}]
+function partsOfMember(st, mid){
+  const out = [];
+  st.songs.forEach(s => st.sessions.forEach(x => {
+    if(asg(st.assign, s.id, x.k).includes(mid)) out.push({ title: s.title, label: x.label });
+  }));
+  return out;
+}
+// 이 세션이 몇 곡을 하는지 / 이 세션에 몇 명이 있는지
+const songsOfSession = (st, k) => st.songs.filter(s => !isOff(s, k) && asg(st.assign, s.id, k).length).length;
+const membersOfSession = (st, k) => st.members.filter(m => (m.sess || []).includes(k));
+const membersNoSession = st => st.members.filter(m => !(m.sess || []).some(k => st.sessions.some(x => x.k === k)));
+
+async function saveStage(patch){
+  if(!canStage()) return;
+  try{
+    await setDoc(stageRef(), { ...patch, updatedAt: Date.now() }, { merge: true });
+  }catch(err){
+    console.error(err);
+    toast(err && err.code === "permission-denied" ? "권한이 없어 저장하지 못했어요." : "저장하지 못했어요.");
+  }
+}
+
+/* ---------- 배치 바꾸기 ---------- */
+async function stageAssign(mid, to, from){
+  const st = stageData();
+  const a = JSON.parse(JSON.stringify(st.assign));
+  const put = (songId, k, add) => {
+    a[songId] = a[songId] || {};
+    const cur = (a[songId][k] || []).filter(x => x !== mid);
+    a[songId][k] = add ? [...cur, mid] : cur;
+  };
+  if(to && to.song){
+    const song = st.songs.find(x => x.id === to.song);
+    if(song && isOff(song, to.k)){ toast("이 곡에서 쓰지 않는 세션이에요."); renderStage(); return; }
+  }
+  if(from && from.song) put(from.song, from.k, false);
+  if(to && to.song){
+    if(asg(a, to.song, to.k).includes(mid)){ renderStage(); return; }
+    put(to.song, to.k, true);
+  }
+  stage = { ...(stage || {}), assign: a };   // 화면 먼저 반영
+  renderStage();
+  await saveStage({ assign: a });
+}
+// 사람을 세션 상자로 옮기기(소속 바꾸기) 또는 배치에서 빼기
+async function stageToBox(mid, boxK, from){
+  const st = stageData();
+  if(from && from.song) await stageAssign(mid, null, from);
+  if(!boxK) return;
+  const m = mOf(stageData(), mid);
+  if(!m) return;
+  const sess = (m.sess || []);
+  if(sess.includes(boxK)) return;
+  const members = stageData().members.map(x => x.id === mid ? { ...x, sess: [...sess, boxK] } : x);
+  stage = { ...(stage || {}), members };
+  renderStage();
+  await saveStage({ members });
+}
+
+/* ---------- 곡 가져오기 (선곡회의 → 전광판, 지원자 자동 배치) ---------- */
+function openSongPick(){
+  if(!canStage()) return;
+  pickSel = [];
+  const st = stageData();
+  const have = st.songs.map(x => x.from).filter(Boolean);
+  const songs = posts.filter(p => p.board === "setlist").sort((a,b) => (a.createdAt||0) - (b.createdAt||0));
+  $("songPickList").innerHTML = songs.length
+    ? songs.map(p => {
+        const n = slotsOf(p).reduce((t, sl) => t + applicants(p, sl.k).length, 0);
+        return '<button type="button" class="row" data-pick="' + esc(p.id) + '"><span class="row__main">' +
+          '<span class="row__t">' + esc(p.title) + (p.artist ? ' <span class="artist">· ' + esc(p.artist) + '</span>' : "") + '</span>' +
+          '<span class="row__meta">지원 ' + n + '명' + (have.includes(p.id) ? " · 이미 올라와 있어요" : "") + '</span>' +
+          '</span><span class="tick" data-tick="' + esc(p.id) + '">○</span></button>';
+      }).join("")
+    : '<div class="row"><span style="color:var(--label-3);font-size:15px">선곡회의에 올라온 곡이 없어요.</span></div>';
+  openSheet("songPickSheet");
+}
+$("songPickList").addEventListener("click", e => {
+  const b = e.target.closest("[data-pick]");
+  if(!b) return;
+  const id = b.dataset.pick;
+  pickSel = pickSel.includes(id) ? pickSel.filter(x => x !== id) : [...pickSel, id];
+  const t = b.querySelector("[data-tick]");
+  if(t) t.textContent = pickSel.includes(id) ? "✓" : "○";
+});
+$("songPickAdd").addEventListener("click", async () => {
+  if(!pickSel.length) return toast("추가할 곡을 골라 주세요.");
+  const st = stageData();
+  const sessions = [...st.sessions], members = [...st.members], songs = [...st.songs];
+  const assign = JSON.parse(JSON.stringify(st.assign));
+  let placed = 0;
+  pickSel.forEach(pid => {
+    const p = posts.find(x => x.id === pid);
+    if(!p) return;
+    const sid = rid("s");
+    const song = { id: sid, title: p.title, artist: p.artist || "", from: p.id };
+    songs.push(song);
+    slotsOf(p).forEach(sl => {
+      const apps = applicants(p, sl.k);
+      if(!apps.length) return;
+      let bs = sessions.find(x => norm(x.label) === norm(sl.label));
+      if(!bs){ bs = { k: rid("k"), label: sl.label }; sessions.push(bs); }
+      apps.forEach(a => {
+        let m = members.find(x => norm(x.name) === norm(a.name));
+        if(!m){ m = { id: rid("m"), name: String(a.name).slice(0,20), sess: [bs.k] }; members.push(m); }
+        else if(!(m.sess || []).includes(bs.k)) m.sess = [...(m.sess || []), bs.k];
+        assign[sid] = assign[sid] || {};
+        assign[sid][bs.k] = [...(assign[sid][bs.k] || []), m.id];
+        placed++;
+      });
+    });
+  });
+  // 선곡회의에서 정한 세션 구성에 없는 칸은 이 곡에서 꺼 둬요
+  songs.forEach(sg => {
+    if(!sg.from || Array.isArray(sg.off)) return;
+    const p = posts.find(x => x.id === sg.from);
+    if(!p) return;
+    const labels = slotsOf(p).map(sl => norm(sl.label));
+    sg.off = sessions.filter(x => !labels.includes(norm(x.label))).map(x => x.k);
+  });
+  const n = pickSel.length;
+  closeSheet("songPickSheet");
+  await saveStage({ songs, sessions, members, assign });
+  toast(n + "곡을 올렸어요." + (placed ? " 지원자 " + placed + "명을 자동 배치했어요." : ""));
+});
+$("songManual").addEventListener("click", async () => {
+  const t = prompt("곡명을 입력해 주세요.");
+  if(t === null || !t.trim()) return;
+  const ar = prompt("아티스트를 입력해 주세요. (없으면 비워 두세요)", "");
+  const st = stageData();
+  closeSheet("songPickSheet");
+  await saveStage({ songs: [...st.songs, { id: rid("s"), title: t.trim().slice(0,80), artist: String(ar || "").trim().slice(0,60) }] });
+});
+
+/* ---------- 인원 추가 ---------- */
+function paintMemberSess(){
+  const st = stageData();
+  $("memberSess").innerHTML = '<span class="lab">세션 — 이 사람이 맡을 수 있는 세션을 골라 주세요.</span><div class="pick">' +
+    st.sessions.map(x => '<button type="button" class="pk' + (memberSessSel.includes(x.k) ? "" : " off") + '" data-msess="' + esc(x.k) + '">' +
+      esc(x.label) + '</button>').join("") + '</div>';
+}
+function openMemberSheet(){
+  if(!canStage()) return;
+  memberSessSel = [];
+  $("memberName").value = "";
+  paintMemberSess();
+  openSheet("memberSheet");
+  setTimeout(() => $("memberName").focus(), 250);
+}
+$("memberSess").addEventListener("click", e => {
+  const b = e.target.closest("[data-msess]");
+  if(!b) return;
+  const k = b.dataset.msess;
+  memberSessSel = memberSessSel.includes(k) ? memberSessSel.filter(x => x !== k) : [...memberSessSel, k];
+  paintMemberSess();
+});
+$("memberAdd").addEventListener("click", async () => {
+  const raw = $("memberName").value.trim();
+  if(!raw) return $("memberName").focus();
+  const st = stageData();
+  const names = raw.split(",").map(x => x.trim()).filter(Boolean).slice(0, 20);
+  const add = names.filter(n => !st.members.some(m => norm(m.name) === norm(n)))
+                   .map(n => ({ id: rid("m"), name: n.slice(0,20), sess: [...memberSessSel] }));
+  closeSheet("memberSheet");
+  if(!add.length) return toast("이미 명단에 있는 이름이에요.");
+  await saveStage({ members: [...st.members, ...add] });
+  toast(add.length + "명을 넣었어요.");
+});
+$("memberName").addEventListener("keydown", e => { if(e.key === "Enter" && !e.isComposing){ e.preventDefault(); $("memberAdd").click(); } });
+
+/* ---------- 세션·곡·인원 빼기 ---------- */
+async function addSession(){
+  const v = prompt("추가할 세션 이름을 적어 주세요. (예: 코러스, 퍼커션)");
+  if(v === null || !v.trim()) return;
+  const st = stageData();
+  if(st.sessions.some(x => norm(x.label) === norm(v))) return toast("이미 있는 세션이에요.");
+  await saveStage({ sessions: [...st.sessions, { k: rid("k"), label: v.trim().slice(0,12) }] });
+}
+// 곡의 세션 한 칸을 끄거나 켜기 (세션 없는 곡, 그 곡에 없는 악기용)
+async function toggleSlot(songId, k, allOn){
+  const st = stageData();
+  const song = st.songs.find(x => x.id === songId);
+  if(!song) return;
+  let off = offOf(song);
+  const assign = JSON.parse(JSON.stringify(st.assign));
+  if(allOn === true){            // 전부 끄기
+    const used = st.sessions.filter(x => asg(assign, songId, x.k).length);
+    if(used.length && !confirm("이 곡에 배치된 " + used.length + "개 세션의 인원도 함께 비워져요. 계속할까요?")) return;
+    off = st.sessions.map(x => x.k);
+    st.sessions.forEach(x => { if(assign[songId]) assign[songId][x.k] = []; });
+  } else if(allOn === false){    // 전부 켜기
+    off = [];
+  } else if(off.includes(k)){    // 한 칸 켜기
+    off = off.filter(v => v !== k);
+  } else {                       // 한 칸 끄기
+    if(asg(assign, songId, k).length){
+      if(!confirm("이 칸에 배치된 인원이 비워져요. 끌까요?")) return;
+      assign[songId][k] = [];
+    }
+    off = [...off, k];
+  }
+  const songs = st.songs.map(x => x.id === songId ? { ...x, off } : x);
+  stage = { ...(stage || {}), songs, assign };
+  renderStage();
+  await saveStage({ songs, assign });
+}
+
+async function removeSong(id){
+  const st = stageData();
+  const s = st.songs.find(x => x.id === id);
+  if(!s || !confirm("‘" + s.title + "’을(를) 전광판에서 뺄까요?")) return;
+  const a = { ...st.assign }; delete a[id];
+  await saveStage({ songs: st.songs.filter(x => x.id !== id), assign: a });
+}
+async function removeSession(k){
+  const st = stageData();
+  const x = st.sessions.find(v => v.k === k);
+  if(!x || !confirm("‘" + x.label + "’ 세션을 뺄까요? 그 세션의 배치도 함께 지워져요.")) return;
+  const a = JSON.parse(JSON.stringify(st.assign));
+  Object.keys(a).forEach(sid => { if(a[sid]) delete a[sid][k]; });
+  const members = st.members.map(m => ({ ...m, sess: (m.sess || []).filter(v => v !== k) }));
+  await saveStage({ sessions: st.sessions.filter(v => v.k !== k), assign: a, members });
+}
+async function removeMember(mid){
+  const st = stageData();
+  const m = mOf(st, mid);
+  if(!m || !confirm(m.name + " 님을 명단에서 뺄까요? 배치된 자리도 함께 비워져요.")) return;
+  const a = JSON.parse(JSON.stringify(st.assign));
+  Object.keys(a).forEach(sid => Object.keys(a[sid] || {}).forEach(k => {
+    a[sid][k] = (a[sid][k] || []).filter(x => x !== mid);
+  }));
+  await saveStage({ members: st.members.filter(x => x.id !== mid), assign: a });
+}
+async function renameStage(){
+  const st = stageData();
+  const v = prompt("현황판 이름을 적어 주세요. (예: 2026 가을 정기공연)", st.title);
+  if(v === null || !v.trim()) return;
+  await saveStage({ title: v.trim().slice(0, 40) });
+}
+
+/* ---------- 화면 그리기 ---------- */
+function chipHTML(st, mid, from, canEdit, showCount){
+  const sel = stageSel && stageSel.mid === mid &&
+    ((!from && !stageSel.song) || (from && stageSel.song === from.song && stageSel.k === from.k));
+  const n = songsOfMember(st, mid);
+  return '<span class="mchip' + (sel ? " sel" : "") + (!from && n ? " full" : "") + '" data-mid="' + esc(mid) + '"' +
+    (from ? ' data-song="' + esc(from.song) + '" data-k="' + esc(from.k) + '"' : "") + '>' +
+    esc(mName(st, mid)) + (showCount ? '<span class="n">' + n + '</span>' : "") +
+    (canEdit && from ? '<button class="x" data-sact="unassign" data-mid="' + esc(mid) + '" data-song="' + esc(from.song) + '" data-k="' + esc(from.k) + '" aria-label="빼기">×</button>' : "") +
+    '</span>';
+}
+
+function renderStage(){
+  const st = stageData();
+  const can = canStage();
+  const seats = st.songs.reduce((n, s) => n + st.sessions.reduce((m, x) => m + asg(st.assign, s.id, x.k).length, 0), 0);
+  let h = '';
+
+  h += '<div class="print-title">' + esc(st.title) + '</div>';
+  h += '<div class="print-sub">GAM · Groove &amp; Mood — ' + esc(ymd()) + ' 기준</div>';
+
+  // 도구 모음
+  h += '<div class="stage-top"><div class="seg2" role="group" aria-label="보기 방식">' +
+       '<button type="button" data-sact="mode" data-m="grid" aria-pressed="' + (stageMode === "grid") + '">전광판</button>' +
+       '<button type="button" data-sact="mode" data-m="sess" aria-pressed="' + (stageMode === "sess") + '">세션별</button>' +
+       '<button type="button" data-sact="mode" data-m="stat" aria-pressed="' + (stageMode === "stat") + '">통계</button></div>';
+  h += '<span class="grow"></span>';
+  if(can){
+    h += '<button class="btn btn--sm" data-sact="addSong">곡 가져오기</button>';
+    h += '<button class="btn btn--sm" data-sact="addMember">인원 추가</button>';
+    h += '<button class="btn btn--sm" data-sact="addSession">세션 추가</button>';
+    h += '<button class="btn btn--sm" data-sact="rename">이름</button>';
+  }
+  h += '<button class="btn btn--sm btn--fill" data-sact="pdf">PDF로 저장</button></div>';
+
+  // 요약
+  h += '<div class="sumbar"><span class="sum total">' + esc(st.title) + '</span>' +
+       '<span class="sum">곡 <b>' + st.songs.length + '</b></span>' +
+       '<span class="sum">인원 <b>' + st.members.length + '</b></span>' +
+       '<span class="sum">배치 <b>' + seats + '</b>자리</span>' +
+       st.sessions.map(x => '<span class="sum">' + esc(x.label) + ' <b>' + songsOfSession(st, x.k) + '</b>곡 · ' + membersOfSession(st, x.k).length + '명</span>').join("") +
+       '</div>';
+
+  if(stageMode === "stat"){ h += statHTML(st); $("stageView").innerHTML = h; return; }
+
+  // 좌: 세션 자원함 / 우: 전광판
+  h += '<div class="stage-grid"><div class="pool">';
+  h += '<div class="pool__h"><span>세션 자원 · 이름 옆 숫자는 맡은 곡 수예요</span>' +
+       (can ? '<button class="linkbtn" data-sact="addMember">+ 인원</button>' : "") + '</div>';
+  h += st.sessions.map(x => {
+    const list = membersOfSession(st, x.k);
+    return '<div class="pbox" data-drop="box" data-box="' + esc(x.k) + '">' +
+      '<div class="pbox__h"><b>' + esc(x.label) + '</b><span class="cnt">' + list.length + '명 · ' + songsOfSession(st, x.k) + '곡' +
+      (can ? '<button class="x" data-sact="delSession" data-k="' + esc(x.k) + '" aria-label="세션 빼기">×</button>' : "") + '</span></div>' +
+      '<div class="mchips">' + (list.length
+        ? list.map(m => '<span class="mchip' + (stageSel && stageSel.mid === m.id && !stageSel.song ? " sel" : "") + (songsOfMember(st, m.id) ? " full" : "") + '" data-mid="' + esc(m.id) + '">' +
+            esc(m.name) + '<span class="n">' + songsOfMember(st, m.id) + '</span>' +
+            (can ? '<button class="x" data-sact="delMember" data-mid="' + esc(m.id) + '" aria-label="명단에서 빼기">×</button>' : "") + '</span>').join("")
+        : '<span class="none">아직 인원이 없어요</span>') + '</div></div>';
+  }).join("");
+  const none = membersNoSession(st);
+  if(none.length){
+    h += '<div class="pbox" data-drop="box" data-box=""><div class="pbox__h"><b>세션 미지정</b><span class="cnt">' + none.length + '명</span></div><div class="mchips">' +
+      none.map(m => '<span class="mchip' + (stageSel && stageSel.mid === m.id && !stageSel.song ? " sel" : "") + '" data-mid="' + esc(m.id) + '">' + esc(m.name) +
+        '<span class="n">' + songsOfMember(st, m.id) + '</span>' +
+        (can ? '<button class="x" data-sact="delMember" data-mid="' + esc(m.id) + '" aria-label="명단에서 빼기">×</button>' : "") + '</span>').join("") + '</div></div>';
+  }
+  h += '</div><div>';   // 왼쪽 끝 / 오른쪽 시작
+
+  if(!st.songs.length){
+    h += '<div class="stage-empty"><b>아직 올라온 곡이 없어요.</b>' +
+         (can ? "‘곡 가져오기’로 선곡회의의 곡을 올리면, 그 곡에 지원한 사람도 함께 배치돼요." : "관리자가 곡을 올리면 여기에 보여요.") + '</div>';
+  } else if(stageMode === "grid"){
+    h += '<div class="bd-wrap"><table class="bd"><thead><tr><th class="bd-song">곡</th>';
+    h += st.sessions.map(x => '<th>' + esc(x.label) + '<span class="cnt">' + songsOfSession(st, x.k) + '곡</span></th>').join("");
+    h += '</tr></thead><tbody>';
+    h += st.songs.map((s, i) => {
+      const allOff = st.sessions.every(x => isOff(s, x.k));
+      let t = '<tr><th class="bd-song"><b>' + (i + 1) + '. ' + esc(s.title) + '</b>' +
+              (s.artist ? '<small>' + esc(s.artist) + '</small>' : "") +
+              (can ? '<button class="x" data-sact="delSong" data-song="' + esc(s.id) + '">× 빼기</button>' +
+                     '<button class="cellbtn" data-sact="' + (allOff ? "allOn" : "allOff") + '" data-song="' + esc(s.id) + '">' +
+                     (allOff ? "세션 켜기" : "세션 없는 곡") + '</button>' : "") + '</th>';
+      t += st.sessions.map(x => {
+        const off = isOff(s, x.k);
+        if(off){
+          return '<td class="cell off" data-song="' + esc(s.id) + '" data-k="' + esc(x.k) + '">' +
+            '<span class="offmark">— 사용 안 함</span>' +
+            (can ? '<br><button class="cellbtn" data-sact="slotOn" data-song="' + esc(s.id) + '" data-k="' + esc(x.k) + '">다시 쓰기</button>' : "") + '</td>';
+        }
+        const list = asg(st.assign, s.id, x.k);
+        return '<td class="cell" data-drop="cell" data-song="' + esc(s.id) + '" data-k="' + esc(x.k) + '"><div class="mchips">' +
+          (list.length ? list.map(mid => chipHTML(st, mid, { song: s.id, k: x.k }, can, false)).join("")
+                       : '<span class="ph">' + (can ? "여기에 놓기" : "—") + '</span>') +
+          '</div>' +
+          (can ? '<button class="cellbtn" data-sact="slotOff" data-song="' + esc(s.id) + '" data-k="' + esc(x.k) + '">사용 안 함</button>' : "") +
+          '</td>';
+      }).join("");
+      return t + '</tr>';
+    }).join("");
+    h += '</tbody></table></div>';
+  } else {
+    h += st.sessions.map(x => {
+      const rows = st.songs.filter(s => !isOff(s, x.k) && asg(st.assign, s.id, x.k).length);
+      let t = '<div class="sesscard"><h3>' + esc(x.label) + '<span class="cnt">' + rows.length + '곡 · 인원 ' + membersOfSession(st, x.k).length + '명</span></h3>';
+      t += rows.length
+        ? rows.map(s => '<div class="sess-song"><b>' + esc(s.title) + (s.artist ? ' <span style="font-weight:400;color:var(--label-3)">· ' + esc(s.artist) + '</span>' : "") + '</b>' +
+            '<span class="who">' + asg(st.assign, s.id, x.k).map(mid => '<span class="mchip">' + esc(mName(st, mid)) + '</span>').join("") + '</span></div>').join("")
+        : '<p class="sess-none">아직 배치된 곡이 없어요.</p>';
+      return t + '</div>';
+    }).join("");
+  }
+  h += '</div></div>';
+
+  if(can) h += '<p class="hint">왼쪽 상자에서 사람을 끌어다 전광판 칸에 놓으면 배치돼요. 끌기가 어려우면 이름을 한 번 누른 뒤 놓을 칸을 누르면 됩니다. 칸의 × 로 빼고, 왼쪽 다른 상자에 놓으면 그 세션도 할 수 있는 사람으로 바뀌어요. 그 곡에 없는 세션은 ‘사용 안 함’으로 끄면 빗금으로 표시돼요.</p>';
+  $("stageView").innerHTML = h;
+}
+
+/* ---------- 통계 ---------- */
+function statHTML(st){
+  const rows = st.members.map(m => ({ m, n: songsOfMember(st, m.id), parts: partsOfMember(st, m.id) }))
+                         .sort((a,b) => b.n - a.n || a.m.name.localeCompare(b.m.name, "ko"));
+  const max = Math.max(1, ...rows.map(r => r.n));
+  const zero = rows.filter(r => !r.n);
+  let h = '<div class="sec-h"><b>인원별 맡은 곡</b><span>' + rows.length + '명 · 평균 ' +
+          (rows.length ? (rows.reduce((t,r) => t + r.n, 0) / rows.length).toFixed(1) : 0) + '곡</span></div><div class="stat">';
+  h += rows.length ? rows.map(r => '<div class="row"><div class="row__main">' +
+      '<div class="strow__t">' + esc(r.m.name) +
+      (r.m.sess || []).map(k => { const x = st.sessions.find(v => v.k === k); return x ? '<span class="sbadge">' + esc(x.label) + '</span>' : ""; }).join("") +
+      '</div><div class="bar"><i style="width:' + Math.round(r.n / max * 100) + '%"></i></div>' +
+      (r.parts.length ? '<div class="strow__songs">' + r.parts.map(p => esc(p.title) + ' <span style="color:var(--label-3)">(' + esc(p.label) + ')</span>').join(" · ") + '</div>' : "") +
+      '</div><b class="statn">' + r.n + '<small>곡</small></b></div>').join("")
+    : '<div class="row"><span style="color:var(--label-3);font-size:15px">아직 등록된 인원이 없어요.</span></div>';
+  h += '</div>';
+
+  h += '<div class="sec-h"><b>세션별 곡 수</b></div><div class="stat">';
+  const maxS = Math.max(1, ...st.sessions.map(x => songsOfSession(st, x.k)));
+  h += st.sessions.map(x => {
+    const n = songsOfSession(st, x.k);
+    return '<div class="row"><div class="row__main"><div class="strow__t">' + esc(x.label) +
+      '<span class="sbadge">인원 ' + membersOfSession(st, x.k).length + '명</span></div>' +
+      '<div class="bar"><i style="width:' + Math.round(n / maxS * 100) + '%"></i></div></div>' +
+      '<b class="statn">' + n + '<small>곡</small></b></div>';
+  }).join("") + '</div>';
+
+  if(zero.length){
+    h += '<div class="sec-h"><b>아직 배치되지 않은 인원</b><span>' + zero.length + '명</span></div>' +
+         '<div class="stat"><div class="row"><div class="mchips">' +
+         zero.map(r => '<span class="mchip">' + esc(r.m.name) + '</span>').join("") + '</div></div></div>';
+  }
+  return h;
+}
+
+/* ==========================================================
+   합주일정 — '안 되는 날'만 적으면 나머지는 되는 날
+   ========================================================== */
+let sched = null;            // boards/sched (관리자 설정)
+let avails = [];             // avail/{uid} — { name, mid, no:{날짜:"ap"}, done, at }
+let availLoaded = false;
+let schedMode = "song";      // song | all
+let myNo = {}, myMid = "", myDone = false, myInit = false, myDirty = false, mySavedAt = 0, saveTimer = null;
+
+const DOWK = ["일","월","화","수","목","금","토"];
+const SLOT2 = [["a","오전"],["p","오후"]];
+const dParse = s => { const a = String(s || "").split("-").map(Number); return new Date(a[0] || 2026, (a[1] || 1) - 1, a[2] || 1); };
+const dAdd = (s, n) => { const d = dParse(s); d.setDate(d.getDate() + n); return ymd(d.getTime()); };
+const dLabel = s => { const d = dParse(s); return (d.getMonth() + 1) + "/" + d.getDate(); };
+const dDow = s => DOWK[dParse(s).getDay()];
+
+function schedData(){
+  const d = sched || {};
+  const t = ymd();
+  return { from: d.from || t, to: d.to || dAdd(t, 13), note: d.note || "" };
+}
+function schedDays(){
+  const s = schedData();
+  const out = [];
+  let cur = s.from;
+  while(cur <= s.to && out.length < 62){ out.push(cur); cur = dAdd(cur, 1); }
+  return out.length ? out : [s.from];
+}
+const canSched = () => !readOnly && !!uid && admin;
+
+/* ---------- 내 응답 ---------- */
+function guessMid(){
+  const st = stageData(), n = norm(nick());
+  if(!n) return "";
+  const m = st.members.find(x => norm(x.name) === n);
+  return m ? m.id : "";
+}
+function syncMine(){
+  if(myInit || !uid || !availLoaded) return;
+  const a = avails.find(x => x.id === uid);
+  myNo = Object.assign({}, (a && a.no) || {});
+  myMid = (a && a.mid) || guessMid();
+  myDone = !!(a && a.done);
+  myInit = true;
+}
+// 화면에 쓸 목록 — 확인을 마친 사람만 (내 것은 저장 전이어도 반영)
+function confirmedList(){
+  const mine = { id: uid, name: nick() || "나", mid: myMid || "", no: myNo || {}, done: myDone };
+  const out = avails.map(a => (a.id && a.id === uid ? mine : a));
+  if(uid && myInit && !out.some(a => a.id === uid) && myDone) out.push(mine);
+  return out.filter(a => a.done);
+}
+// 안 되는 날로 안 적혀 있으면 되는 날
+const blockedOn = (a, ds, ap) => String((a.no || {})[ds] || "").includes(ap);
+const freeOn = (a, ds, ap) => !blockedOn(a, ds, ap);
+
+function needNick(){
+  if(nick()) return false;
+  askNick(true); return true;
+}
+function toggleMy(ds, ap){
+  if(readOnly) return toast("지금은 읽기만 할 수 있어요.");
+  if(!uid) return toast("연결 중이에요. 잠시 후 다시 눌러 주세요.");
+  if(needNick()) return;
+  const cur = String(myNo[ds] || "");
+  const next = cur.includes(ap) ? cur.replace(ap, "") : (cur + ap).split("").sort().join("");
+  if(next) myNo[ds] = next; else delete myNo[ds];
+  myDone = true;
+  queueSave();
+}
+function fillMy(mode){
+  if(readOnly || !uid) return toast("연결 중이에요. 잠시 후 다시 눌러 주세요.");
+  if(needNick()) return;
+  if(mode === "none"){ myNo = {}; myDone = true; return queueSave(); }
+  schedDays().forEach(ds => {
+    const w = dParse(ds).getDay(), end = (w === 0 || w === 6);
+    const block = mode === "all" || (mode === "week" && !end) || (mode === "end" && end);
+    if(block) myNo[ds] = "ap"; else delete myNo[ds];
+  });
+  myDone = true;
+  queueSave();
+}
+function queueSave(){
+  myDirty = true; renderSched();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveMine, 650);
+}
+async function saveMine(){
+  if(!db || !uid) return;
+  try{
+    await setDoc(doc(db, "avail", uid),
+      { name: (nick() || "이름없음").slice(0, 40), mid: myMid || "", no: myNo, done: !!myDone, at: Date.now() });
+    myDirty = false; mySavedAt = Date.now(); renderSched();
+  }catch(err){ fail(err, "일정을 저장하지 못했어요."); }
+}
+function setMyMid(v){ myMid = v || ""; if(myDone) queueSave(); else renderSched(); }
+async function saveSched(patch){
+  if(!canSched()) return toast("관리자만 바꿀 수 있어요.");
+  try{ await setDoc(doc(db, "boards", "sched"), { ...schedData(), ...patch }, { merge: true }); }
+  catch(err){ fail(err, "기간을 저장하지 못했어요."); }
+}
+async function clearAllAvail(){
+  if(!canSched()) return;
+  if(!confirm("모두의 응답을 지울까요? 되돌릴 수 없어요.")) return;
+  try{
+    for(const a of avails) await deleteDoc(doc(db, "avail", a.id));
+    myNo = {}; myDone = false; myDirty = false; toast("응답을 모두 지웠어요.");
+  }catch(err){ fail(err, "응답을 지우지 못했어요."); }
+}
+
+/* ---------- 곡별 계산 ---------- */
+// 그 곡에 배치된 인원 id (꺼 둔 세션은 제외)
+function songCrew(st, song){
+  const ids = [];
+  st.sessions.forEach(x => {
+    if(isOff(song, x.k)) return;
+    asg(st.assign, song.id, x.k).forEach(id => { if(!ids.includes(id)) ids.push(id); });
+  });
+  return ids;
+}
+// 현황판 인원 ↔ 응답 연결 (고른 이름 우선, 없으면 이름으로)
+function availForMember(list, st, mid){
+  return list.find(a => a.mid === mid)
+      || list.find(a => !a.mid && norm(a.name) === norm(mName(st, mid)))
+      || null;
+}
+function songSlots(st, song, list){
+  const crew = songCrew(st, song);
+  const linked = crew.map(mid => ({ mid, a: availForMember(list, st, mid) }));
+  const said = linked.filter(x => x.a);
+  const out = [];
+  schedDays().forEach(ds => SLOT2.forEach(([ap, apL]) => {
+    out.push({ ds, ap, apL,
+      ok: said.filter(x => freeOn(x.a, ds, ap)).length,
+      said: said.length,
+      miss: said.filter(x => blockedOn(x.a, ds, ap)).map(x => mName(st, x.mid)) });
+  }));
+  return { crew, said: said.length, noAnswer: linked.filter(x => !x.a).map(x => mName(st, x.mid)), slots: out };
+}
+
+/* ---------- 그리기 ---------- */
+function renderSched(){
+  syncMine();
+  const st = stageData(), s = schedData(), days = schedDays(), list = confirmedList();
+  const can = canSched();
+  let h = '';
+
+  h += '<div class="print-title">합주 가능 일정</div>';
+  h += '<div class="print-sub">GAM · Groove &amp; Mood — ' + esc(ymd()) + ' 기준</div>';
+
+  // 도구 모음
+  h += '<div class="sc-top">';
+  if(can){
+    h += '<span class="sc-lab">기간</span>' +
+      '<input class="sc-date" type="date" data-scact="from" value="' + esc(s.from) + '">' +
+      '<span class="sc-lab">~</span>' +
+      '<input class="sc-date" type="date" data-scact="to" value="' + esc(s.to) + '">';
+  } else {
+    h += '<span class="sum total">' + esc(dLabel(s.from)) + ' ~ ' + esc(dLabel(s.to)) + '</span>';
+  }
+  h += '<span class="grow"></span>';
+  h += '<span class="sum">확인 <b>' + list.length + '</b>명</span>';
+  if(can) h += '<button class="btn btn--sm" data-scact="xlsx">엑셀</button>' +
+               '<button class="btn btn--sm textbtn--red" data-scact="wipe">응답 비우기</button>';
+  h += '<button class="btn btn--sm btn--fill" data-scact="pdf">PDF로 저장</button>';
+  h += '</div>';
+
+  // ── 내가 안 되는 날
+  h += '<div class="sec-h"><b>내가 안 되는 날</b><span class="sc-save' + (myDirty ? "" : " on") + '">' +
+       (myDirty ? "저장 중…" : (mySavedAt ? "저장됨" : (myDone ? "" : "아직 확인 전"))) + '</span></div>';
+  h += '<div class="sc-hint">안 되는 칸만 눌러 주세요. <b>누르지 않은 칸은 되는 날</b>로 봅니다.</div>';
+
+  const mems = st.members.slice().sort((a, b) => String(a.name).localeCompare(String(b.name), "ko"));
+  h += '<div class="sc-who">나는 ' +
+    '<select data-scact="mid"><option value="">(현황판에 없음)</option>' +
+    mems.map(m => '<option value="' + esc(m.id) + '"' + (m.id === myMid ? " selected" : "") + '>' + esc(m.name) + '</option>').join("") +
+    '</select> 입니다' +
+    (myMid ? '' : ' <span class="hint">— 골라야 그 사람이 들어간 곡 계산에 반영돼요</span>') + '</div>';
+
+  h += '<div class="sc-quick">' +
+    '<button class="btn btn--sm' + (myDone && !Object.keys(myNo).length ? " btn--fill" : "") + '" data-scact="fill" data-m="none">다 돼요</button>' +
+    [["week","평일 안 됨"],["end","주말 안 됨"],["all","전부 안 됨"]]
+      .map(([v,l]) => '<button class="btn btn--sm" data-scact="fill" data-m="' + v + '">' + l + '</button>').join("") + '</div>';
+
+  h += '<div class="mygrid">' + days.map(ds => {
+    const w = dParse(ds).getDay();
+    return '<div class="myday"><div class="myday__d' + (w === 0 ? " sun" : "") + '"><b>' +
+      esc(dLabel(ds)) + '</b> (' + DOWK[w] + ')</div><div class="two">' +
+      SLOT2.map(([ap, apL]) => '<button type="button" class="nob" data-scact="cell" data-d="' + ds + '" data-ap="' + ap +
+        '" aria-pressed="' + String(String(myNo[ds] || "").includes(ap)) + '">' + apL + '</button>').join("") + '</div></div>';
+  }).join("") + '</div>';
+  if(!myDone) h += '<div class="sc-none">안 되는 날이 없으면 <b>다 돼요</b>를 눌러 주세요. 눌러야 확인한 걸로 셉니다.</div>';
+
+  // ── 보기 전환
+  h += '<div class="sec-h"><b>모아 보기</b><span></span></div>';
+  h += '<div class="sc-top"><div class="seg2" role="group" aria-label="보기 방식">' +
+       '<button type="button" data-scact="mode" data-m="song" aria-pressed="' + (schedMode === "song") + '">곡별 되는 날</button>' +
+       '<button type="button" data-scact="mode" data-m="all" aria-pressed="' + (schedMode === "all") + '">전체 표</button>' +
+       '</div></div>';
+
+  h += schedMode === "song" ? songViewHTML(st, list) : allViewHTML(st, list, days);
+  $("schedView").innerHTML = h;
+}
+
+function slotChip(x, full){
+  return '<span class="' + (full ? "okchip" : "okchip part") + '">' + esc(dLabel(x.ds)) + ' (' + dDow(x.ds) + ') ' + x.apL +
+    (full ? '' : ' <span class="miss">' + x.ok + '/' + x.said + '</span>') + '</span>';
+}
+
+function songViewHTML(st, list){
+  if(!st.songs.length) return '<div class="empty">현황판에 올린 곡이 없어요. 현황판에서 곡을 먼저 가져와 주세요.</div>';
+  if(!list.length) return '<div class="empty">아직 아무도 확인하지 않았어요.</div>';
+
+  let h = '';
+
+  // 전체 합주
+  const allSlots = [];
+  schedDays().forEach(ds => SLOT2.forEach(([ap, apL]) => {
+    allSlots.push({ ds, ap, apL,
+      ok: list.filter(a => freeOn(a, ds, ap)).length, said: list.length,
+      miss: list.filter(a => blockedOn(a, ds, ap)).map(a => a.name) });
+  }));
+  const allFull = allSlots.filter(x => x.ok === x.said && x.said > 0);
+  const allBest = allSlots.filter(x => x.ok > 0).sort((a, b) => b.ok - a.ok).slice(0, 6);
+  h += '<div class="songcard"><div class="songcard__h"><b>전체 합주</b>' +
+    '<span class="sub">확인한 ' + list.length + '명 모두</span></div>' +
+    (allFull.length
+      ? '<div class="okchips">' + allFull.slice(0, 12).map(x => slotChip(x, true)).join("") + '</div>'
+      : (allBest.length
+        ? '<div class="sc-none">다 되는 칸이 없어요. 가장 많이 되는 쪽이에요.</div><div class="okchips">' +
+          allBest.map(x => slotChip(x, false)).join("") + '</div>'
+        : '<div class="sc-none">되는 칸이 없어요.</div>')) + '</div>';
+
+  // 곡별
+  st.songs.forEach(song => {
+    const r = songSlots(st, song, list);
+    const full = r.slots.filter(x => x.ok === x.said && x.said > 0);
+    const best = r.slots.filter(x => x.ok > 0).sort((a, b) => b.ok - a.ok).slice(0, 6);
+    h += '<div class="songcard"><div class="songcard__h"><b>' + esc(song.title) + '</b>' +
+      (song.artist ? '<span class="sub">' + esc(song.artist) + '</span>' : '') +
+      '<span class="sub">· 인원 ' + r.crew.length + '명' +
+      (r.noAnswer.length ? ' · <span class="warn">미확인 ' + r.noAnswer.length + '명 (' + esc(r.noAnswer.slice(0, 4).join(", ")) +
+        (r.noAnswer.length > 4 ? " 외" : "") + ')</span>' : '') + '</span></div>';
+    if(!r.crew.length) h += '<div class="sc-none">아직 배치된 인원이 없어요.</div>';
+    else if(!r.said) h += '<div class="sc-none">이 곡 인원 중 아직 아무도 확인하지 않았어요.</div>';
+    else if(full.length) h += '<div class="okchips">' + full.slice(0, 14).map(x => slotChip(x, true)).join("") + '</div>';
+    else h += '<div class="sc-none">다 되는 칸이 없어요. 가장 많이 되는 쪽이에요.</div>' +
+      '<div class="okchips">' + best.map(x => slotChip(x, false)).join("") + '</div>' +
+      (best.length ? '<div class="sc-none">빠지는 사람: ' + esc(best[0].miss.join(", ")) + '</div>' : '');
+    h += '</div>';
+  });
+  return h;
+}
+
+function allViewHTML(st, list, days){
+  if(!list.length) return '<div class="empty">아직 아무도 확인하지 않았어요.</div>';
+  const people = list.slice().sort((a, b) => String(a.name).localeCompare(String(b.name), "ko"));
+  const rows = [];
+  days.forEach(ds => SLOT2.forEach(([ap, apL]) => {
+    rows.push({ ds, ap, apL, ok: people.map(p => freeOn(p, ds, ap)) });
+  }));
+  const top = Math.max(...rows.map(r => r.ok.filter(Boolean).length));
+
+  let h = '<div class="sctbl-wrap"><table class="sctbl"><thead><tr><th class="d">날짜</th><th>되는 인원</th>' +
+    people.map(p => '<th>' + esc(p.name) + '</th>').join("") + '</tr></thead><tbody>';
+  rows.forEach(r => {
+    const n = r.ok.filter(Boolean).length;
+    const w = dParse(r.ds).getDay();
+    h += '<tr' + (n === top && n > 0 ? ' class="best"' : '') + '><td class="d' + (w === 0 ? " sun" : "") + '">' +
+      esc(dLabel(r.ds)) + ' (' + DOWK[w] + ') ' + r.apL + '</td>' +
+      '<td class="cnt">' + n + '</td>' +
+      r.ok.map(v => v ? '<td class="on">O</td>' : '<td class="x">X</td>').join("") + '</tr>';
+  });
+  h += '</tbody></table></div>';
+
+  const none = st.members.filter(m => !availForMember(list, st, m.id)).map(m => m.name);
+  if(none.length) h += '<div class="sc-none" style="margin-top:10px"><span class="warn">아직 확인 안 한 사람:</span> ' + esc(none.join(", ")) + '</div>';
+  return h;
+}
+
+/* ---------- 엑셀 ---------- */
+async function schedXlsx(){
+  const st = stageData(), list = confirmedList(), days = schedDays();
+  if(!list.length) return toast("아직 확인한 사람이 없어요.");
+  try{
+    const XLSX = await loadXlsx();
+    const people = list.slice().sort((a, b) => String(a.name).localeCompare(String(b.name), "ko"));
+    const head = ["날짜", "요일", "시간", "되는 인원", ...people.map(p => p.name)];
+    const rows = [];
+    days.forEach(ds => SLOT2.forEach(([ap, apL]) => {
+      const ok = people.map(p => freeOn(p, ds, ap));
+      rows.push([ds, dDow(ds), apL, ok.filter(Boolean).length, ...ok.map(v => v ? "O" : "X")]);
+    }));
+    const ws1 = XLSX.utils.aoa_to_sheet([head, ...rows]);
+    ws1["!cols"] = [{wch:12},{wch:5},{wch:6},{wch:10}, ...people.map(() => ({wch:9}))];
+
+    const rows2 = [];
+    st.songs.forEach(song => {
+      const r = songSlots(st, song, list);
+      const full = r.slots.filter(x => x.ok === x.said && x.said > 0);
+      rows2.push([song.title, song.artist || "", r.crew.length, r.said, r.noAnswer.join(", "),
+        full.map(x => dLabel(x.ds) + "(" + dDow(x.ds) + ") " + x.apL).join(", ") || "없음"]);
+    });
+    const ws2 = XLSX.utils.aoa_to_sheet([["곡명","아티스트","인원","확인","미확인","다 되는 칸"], ...rows2]);
+    ws2["!cols"] = [{wch:24},{wch:16},{wch:6},{wch:6},{wch:22},{wch:46}];
+
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws1, "가능표");
+    XLSX.utils.book_append_sheet(wb, ws2, "곡별");
+    const out = XLSX.write(wb, { bookType: "xlsx", type: "array" });
+    const url = URL.createObjectURL(new Blob([out], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
+    const link = document.createElement("a");
+    link.href = url; link.download = "GAM_schedule_" + ymd() + ".xlsx";
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast("엑셀 파일을 받았어요.");
+  }catch(err){
+    console.error(err);
+    toast("엑셀 파일을 만들지 못했어요. 인터넷 연결을 확인해 주세요.");
+  }
+}
+
+/* ---------- 버튼 ---------- */
+$("schedView").addEventListener("click", e => {
+  const b = e.target.closest("[data-scact]");
+  if(!b || b.tagName === "INPUT" || b.tagName === "SELECT") return;
+  const act = b.dataset.scact;
+  if(act === "mode"){ schedMode = b.dataset.m; renderSched(); return; }
+  if(act === "cell") return toggleMy(b.dataset.d, b.dataset.ap);
+  if(act === "fill") return fillMy(b.dataset.m);
+  if(act === "wipe") return clearAllAvail();
+  if(act === "xlsx") return schedXlsx();
+  if(act === "pdf"){
+    toast("인쇄 창에서 ‘PDF로 저장’을 고르세요.");
+    setTimeout(() => window.print(), 400);
+  }
+});
+$("schedView").addEventListener("change", e => {
+  const el = e.target.closest("[data-scact]");
+  if(!el) return;
+  const act = el.dataset.scact;
+  if(act === "from") return saveSched({ from: el.value });
+  if(act === "to") return saveSched({ to: el.value });
+  if(act === "mid") return setMyMid(el.value);
+});
+
+/* ---------- 버튼·탭 ---------- */
+$("stageView").addEventListener("click", async e => {
+  const b = e.target.closest("[data-sact]");
+  if(b){
+    e.stopPropagation();
+    const act = b.dataset.sact;
+    if(act === "mode"){
+      stageMode = b.dataset.m;
+      try{ localStorage.setItem("gam.stageMode", stageMode); }catch(err){}
+      stageSel = null; renderStage(); return;
+    }
+    if(act === "pdf"){
+      toast("인쇄 창에서 ‘PDF로 저장’을 고르세요.");
+      setTimeout(() => window.print(), 400);
+      return;
+    }
+    if(!canStage()) return toast("관리자만 바꿀 수 있어요.");
+    if(act === "addSong") return openSongPick();
+    if(act === "addMember") return openMemberSheet();
+    if(act === "addSession") return addSession();
+    if(act === "rename") return renameStage();
+    if(act === "delSong") return removeSong(b.dataset.song);
+    if(act === "delSession") return removeSession(b.dataset.k);
+    if(act === "delMember") return removeMember(b.dataset.mid);
+    if(act === "unassign") return stageAssign(b.dataset.mid, null, { song: b.dataset.song, k: b.dataset.k });
+    if(act === "slotOff") return toggleSlot(b.dataset.song, b.dataset.k);
+    if(act === "slotOn") return toggleSlot(b.dataset.song, b.dataset.k);
+    if(act === "allOff") return toggleSlot(b.dataset.song, null, true);
+    if(act === "allOn") return toggleSlot(b.dataset.song, null, false);
+    return;
+  }
+  if(!canStage()) return;
+  const chip = e.target.closest("[data-mid]");
+  if(chip){
+    const from = chip.dataset.song ? { song: chip.dataset.song, k: chip.dataset.k } : null;
+    const same = stageSel && stageSel.mid === chip.dataset.mid &&
+      ((!from && !stageSel.song) || (from && stageSel.song === from.song && stageSel.k === from.k));
+    stageSel = same ? null : { mid: chip.dataset.mid, song: from ? from.song : null, k: from ? from.k : null };
+    renderStage();
+    return;
+  }
+  const t = e.target.closest("[data-drop]");
+  if(t && stageSel){
+    const sel = stageSel; stageSel = null;
+    const from = sel.song ? { song: sel.song, k: sel.k } : null;
+    if(t.dataset.drop === "box") return stageToBox(sel.mid, t.dataset.box || null, from);
+    return stageAssign(sel.mid, { song: t.dataset.song, k: t.dataset.k }, from);
+  }
+});
+
+/* ---------- 드래그 (마우스·터치) ---------- */
+let drag = null;
+$("stageView").addEventListener("pointerdown", e => {
+  if(!canStage() || e.button === 1 || e.button === 2) return;
+  if(e.target.closest("[data-sact]")) return;
+  const chip = e.target.closest("[data-mid]");
+  if(!chip) return;
+  drag = { mid: chip.dataset.mid, from: chip.dataset.song ? { song: chip.dataset.song, k: chip.dataset.k } : null,
+           x0: e.clientX, y0: e.clientY, moved: false, ghost: null, over: null, id: e.pointerId };
+});
+window.addEventListener("pointermove", e => {
+  if(!drag || e.pointerId !== drag.id) return;
+  if(!drag.moved){
+    if(Math.abs(e.clientX - drag.x0) + Math.abs(e.clientY - drag.y0) < 8) return;
+    drag.moved = true;
+    const g = document.createElement("span");
+    g.className = "mchip drag";
+    g.textContent = mName(stageData(), drag.mid);
+    document.body.appendChild(g);
+    drag.ghost = g;
+    stageSel = null;
+  }
+  e.preventDefault();
+  drag.ghost.style.left = (e.clientX - 28) + "px";
+  drag.ghost.style.top = (e.clientY - 34) + "px";
+  const el = document.elementFromPoint(e.clientX, e.clientY);
+  const target = el && el.closest ? el.closest("[data-drop]") : null;
+  if(drag.over !== target){
+    if(drag.over) drag.over.classList.remove("over");
+    drag.over = target;
+    if(target) target.classList.add("over");
+  }
+}, { passive: false });
+window.addEventListener("pointerup", async e => {
+  if(!drag || e.pointerId !== drag.id) return;
+  const d = drag; drag = null;
+  if(d.ghost) d.ghost.remove();
+  if(d.over) d.over.classList.remove("over");
+  if(!d.moved) return;
+  const t = d.over;
+  if(!t) return renderStage();
+  if(t.dataset.drop === "box") return stageToBox(d.mid, t.dataset.box || null, d.from);
+  await stageAssign(d.mid, { song: t.dataset.song, k: t.dataset.k }, d.from);
+});
+window.addEventListener("pointercancel", () => {
+  if(!drag) return;
+  if(drag.ghost) drag.ghost.remove();
+  if(drag.over) drag.over.classList.remove("over");
+  drag = null;
+});
+
+/* ---------- 상태 ---------- */
+function toast(msg){
+  document.querySelectorAll(".toast").forEach(t => t.remove());
+  const el = document.createElement("div");
+  el.className = "toast glass" + ($("app").classList.contains("hide") ? " top" : "");
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2400);
+}
+function banner(html){ $("stateBar").innerHTML = '<div class="notice-bar">' + html + '</div>'; }
+function setReadOnly(html){ readOnly = true; banner(html); render(); }
+function fail(err, msg){
+  console.error(err);
+  if(err && err.code === "permission-denied"){
+    toast("권한이 없어 처리하지 못했어요.");
+    return;
+  }
+  toast(msg);
+}
+
+/* ---------- 시작 ---------- */
+function boot(){
+  if(!firebaseConfig.projectId || String(firebaseConfig.projectId).startsWith("여기에")){
+    loaded = true;
+    setReadOnly("아직 Firebase 설정이 들어 있지 않아요. <code>index.html</code> 위쪽의 <code>firebaseConfig</code>를 콘솔 값으로 바꿔 주세요.");
+    return;
+  }
+  let app;
+  try{
+    app = initializeApp(firebaseConfig);
+    db = getFirestore(app);
+    auth = getAuth(app);
+  }catch(err){
+    loaded = true;
+    setReadOnly("Firebase에 연결하지 못했어요. 설정값을 다시 확인해 주세요.");
+    return;
+  }
+
+  // 글 목록 실시간 구독
+  onSnapshot(
+    query(collection(db, "posts"), orderBy("createdAt", "desc"), limit(300)),
+    snap => {
+      loaded = true;
+      posts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      render();
+    },
+    err => {
+      loaded = true;
+      setReadOnly(err && err.code === "permission-denied"
+        ? "Firestore 보안 규칙 때문에 글을 읽을 수 없어요. <code>firestore.rules</code> 내용을 콘솔에 붙여 넣어 주세요."
+        : "게시판을 불러오지 못했어요. 새로고침해 주세요.");
+    }
+  );
+
+  // 현황판 실시간 구독
+  onSnapshot(doc(db, "boards", "current"),
+    snap => { stage = snap.exists() ? snap.data() : null; if(board === "stage") renderStage(); },
+    err => { console.error(err); });
+
+  // 합주일정 설정 + 모두의 응답
+  onSnapshot(doc(db, "boards", "sched"),
+    snap => { sched = snap.exists() ? snap.data() : null; if(board === "sched") renderSched(); },
+    err => { console.error(err); });
+  onSnapshot(collection(db, "avail"),
+    snap => {
+      availLoaded = true;
+      avails = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if(board === "sched") renderSched();
+    },
+    err => { console.error(err); });
+
+  // 기기별 익명 로그인 → 관리자 여부 확인
+  onAuthStateChanged(auth, async user => {
+    if(!user){
+      signInAnonymously(auth).catch(err => {
+        console.error(err);
+        setReadOnly("로그인 설정이 되어 있지 않아 지금은 읽기만 할 수 있어요. Firebase 콘솔 → Authentication → 로그인 방법에서 <b>익명</b>을 사용 설정해 주세요.");
+      });
+      return;
+    }
+    uid = user.uid;
+    try{ admin = (await getDoc(doc(db, "admins", uid))).exists(); }catch(e){ admin = false; }
+    paintAdmin(); paintNick(); render();
+  });
+}
+
+// 저장된 이름이 있으면 첫 화면 없이 바로 게시판으로
+if(nick()) show();
+else { try{ $("nickIn").focus(); }catch(e){} }
+</script>
+</body>
+</html>
